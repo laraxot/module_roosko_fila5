@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Roosko\Filament\Pages;
 
+use DomainException;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -16,6 +17,7 @@ use Modules\Processing\Models\Machine;
 use Modules\Roosko\Actions\AddShipmentItemAction;
 use Modules\Roosko\Actions\GetLotStockKgAction;
 use Modules\Roosko\Actions\QueueUnitLabelAction;
+use Modules\Roosko\Actions\ResolvePlantSiteAction;
 use Modules\Roosko\Actions\ResolveScannedCodeAction;
 use Modules\Roosko\Actions\ResolveWasteLotAction;
 use Modules\Roosko\Actions\StartTreatmentAction;
@@ -27,6 +29,8 @@ use Modules\Warehouse\Actions\AdjustStockUnitWeightAction;
 use Modules\Warehouse\Enums\StockUnitStatusEnum;
 use Modules\Warehouse\Models\Location;
 use Modules\Warehouse\Models\StockUnit;
+use Modules\Warehouse\Models\Warehouse;
+use Modules\Waste\Actions\GetAuthorizedOperationsAction;
 use Modules\Waste\Enums\WasteOperationEnum;
 use Modules\Waste\Models\EwcCode;
 use Modules\Weighing\Exceptions\WeighingException;
@@ -46,6 +50,10 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * Stato tra le richieste: solo id (locked, non modificabili dal client) e la fase "attendo la
  * posizione" per lo stoccaggio a due scansioni; unita' e posizione si rileggono a ogni richiesta.
  * Tutte le operazioni chiamano le Actions di dominio.
+ *
+ * Autorizzazione: la pagina richiede `waste_lot.viewAny`; ogni operazione controlla l'abilita'
+ * di WasteLotPolicy (store, treat, reprintLabel, adjustWeight) o di ShipmentPolicy (load) sul
+ * lotto/uscita interessati, sia per mostrare il bottone sia prima di eseguire.
  */
 class OperatorScanPage extends XotBasePage
 {
@@ -59,6 +67,11 @@ class OperatorScanPage extends XotBasePage
     protected string $view = 'roosko::filament.pages.operator-scan';
 
     public string $scan = '';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('viewAny', WasteLot::class) ?? false;
+    }
 
     #[Locked]
     public ?int $unitId = null;
@@ -124,7 +137,7 @@ class OperatorScanPage extends XotBasePage
     /** "Stocca/Sposta": la prossima scansione e' la posizione di destinazione. */
     public function startStore(): void
     {
-        if ($this->unit() instanceof StockUnit) {
+        if ($this->unit() instanceof StockUnit && $this->allows('store')) {
             $this->awaiting = 'location';
         }
     }
@@ -196,10 +209,16 @@ class OperatorScanPage extends XotBasePage
             ->icon('heroicon-o-cog-6-tooth')
             ->color('warning')
             ->schema([
+                // Sul telefono la lista di 30 operazioni R/D era lunga e quasi tutta vietata: si propongono solo le
+                // operazioni autorizzate per il codice EER dell'unita'; con una sola macchina o operazione e' gia' scelta.
                 'machine_id' => Select::make('machine_id')
-                    ->options(static fn (): array => Machine::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id')->all())
+                    ->options(static fn (): array => self::machineOptions())
+                    ->default(static fn (): ?int => \count(self::machineOptions()) === 1 ? (int) array_key_first(self::machineOptions()) : null)
                     ->required(),
-                'operation' => Select::make('operation')->options(WasteOperationEnum::class)->required(),
+                'operation' => Select::make('operation')
+                    ->options(fn (): array => $this->operationOptions())
+                    ->default(fn (): ?string => \count($this->operationOptions()) === 1 ? (string) array_key_first($this->operationOptions()) : null)
+                    ->required(),
             ])
             ->action(function (array $data): void {
                 $unit = $this->unit();
@@ -215,7 +234,49 @@ class OperatorScanPage extends XotBasePage
                     );
                 }, 'treatment_started', ['code' => $unit->code]);
             })
+            ->authorize(fn (): bool => $this->allows('treat'))
             ->visible(fn (): bool => $this->unit()?->status === StockUnitStatusEnum::STORED);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private static function machineOptions(): array
+    {
+        /** @var array<int, string> $options */
+        $options = Machine::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id')->all();
+
+        return $options;
+    }
+
+    /**
+     * Operazioni autorizzate all'impianto per il codice EER dell'unita' scansionata; se non se ne trova
+     * nessuna (dati incompleti) si propongono tutte e decide StartTreatmentAction, che spiega il rifiuto.
+     *
+     * @return array<string, string>
+     */
+    private function operationOptions(): array
+    {
+        $all = collect(WasteOperationEnum::cases())->mapWithKeys(static fn (WasteOperationEnum $operation): array => [$operation->value => $operation->getLabel()]);
+        $unit = $this->unit();
+        $lot = $this->lot();
+        $ewc = $lot instanceof WasteLot ? EwcCode::query()->find($lot->ewc_code_id) : null;
+        $warehouse = $unit instanceof StockUnit ? $unit->warehouse : null;
+        if (! $ewc instanceof EwcCode || ! $warehouse instanceof Warehouse) {
+            return $all->all();
+        }
+
+        try {
+            $plant = app(ResolvePlantSiteAction::class)->execute($warehouse);
+        } catch (DomainException) {
+            return $all->all();
+        }
+
+        $authorized = app(GetAuthorizedOperationsAction::class)->execute($plant, $ewc);
+
+        return $authorized === []
+            ? $all->all()
+            : collect($authorized)->mapWithKeys(static fn (WasteOperationEnum $operation): array => [$operation->value => $operation->getLabel()])->all();
     }
 
     public function addToShipmentAction(): Action
@@ -244,13 +305,19 @@ class OperatorScanPage extends XotBasePage
                     return;
                 }
                 $shipment = Shipment::query()->findOrFail(SafeIntCastAction::cast($data['shipment_id'] ?? null));
+                if (! (auth()->user()?->can('load', $shipment) ?? false)) {
+                    $this->notify('danger', 'notifications.forbidden');
+
+                    return;
+                }
                 $this->runOperation(
                     static fn () => app(AddShipmentItemAction::class)->execute($shipment, $unit),
                     'added_to_shipment',
                     ['code' => $unit->code, 'shipment' => $shipment->code],
                 );
             })
-            ->visible(fn (): bool => \in_array($this->unit()?->status, [StockUnitStatusEnum::STORED, StockUnitStatusEnum::RESERVED], true));
+            ->authorize(fn (): bool => auth()->user()?->can('viewAny', Shipment::class) ?? false)
+            ->visible(fn (): bool => $this->unit()?->status === StockUnitStatusEnum::STORED);
     }
 
     public function reprintLabelAction(): Action
@@ -269,6 +336,7 @@ class OperatorScanPage extends XotBasePage
                 $copies = SafeIntCastAction::cast($data['copies'] ?? 1, 1);
                 $this->runOperation(static fn () => app(QueueUnitLabelAction::class)->execute($unit, $copies), 'label_queued', ['code' => $unit->code]);
             })
+            ->authorize(fn (): bool => $this->allows('reprintLabel'))
             ->visible(fn (): bool => $this->unit() instanceof StockUnit);
     }
 
@@ -295,6 +363,7 @@ class OperatorScanPage extends XotBasePage
                     ['code' => $unit->code],
                 );
             })
+            ->authorize(fn (): bool => $this->allows('adjustWeight'))
             ->visible(fn (): bool => \in_array($this->unit()?->status, [StockUnitStatusEnum::STORED, StockUnitStatusEnum::RESERVED, StockUnitStatusEnum::PENDING], true));
     }
 
@@ -308,11 +377,26 @@ class OperatorScanPage extends XotBasePage
         }
 
         $this->awaiting = null;
+        if (! $this->allows('store')) {
+            $this->notify('danger', 'notifications.forbidden');
+
+            return;
+        }
         $this->runOperation(
             static fn () => app(StoreLotAction::class)->execute($unit, $resolved),
             'stored',
             ['code' => $unit->code, 'location' => $resolved->code],
         );
+    }
+
+    /**
+     * Abilita' di WasteLotPolicy sul lotto dell'unita' corrente (false senza lotto o senza utente).
+     */
+    public function allows(string $ability): bool
+    {
+        $lot = $this->lot();
+
+        return $lot instanceof WasteLot && (auth()->user()?->can($ability, $lot) ?? false);
     }
 
     /**

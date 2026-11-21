@@ -3,7 +3,7 @@ title: Roosko — manuale d'uso
 type: manual
 module: Roosko
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-11
 qmd: "manuale d'uso roosko operatore piazzale accettazione conferimento uscita cliente cantieri amministratore"
 ---
 
@@ -13,6 +13,9 @@ Roosko segue ogni contenitore di rifiuto dall'arrivo in impianto all'uscita. Il 
 il suo formulario (FIR), viene pesato, accettato e diviso in **unità** con etichetta QR. Le unità
 vengono stoccate nelle posizioni autorizzate, lavorate e poi spedite. Il registro di carico e
 scarico e gli invii RENTRI si scrivono da soli mentre si lavora: non vanno ricopiati in ufficio.
+
+> Le schermate di questo manuale sono prese dall'applicazione vera, avviata con dati di prova
+> (impianto di Ravenna, clienti Edilnova e Officine Romagna). Sono in [`img/`](img/).
 
 ## Chi usa cosa
 
@@ -24,10 +27,31 @@ scarico e gli invii RENTRI si scrivono da soli mentre si lavora: non vanno ricop
 | Amministratore | pannelli dei moduli, utenti e permessi | [Amministrazione](amministrazione.md) |
 | Cliente dell'impianto | **Area clienti** | [Area clienti](area-clienti.md) |
 
+## Versione PDF
+
+Ogni capitolo esiste anche in PDF, da stampare o consegnare a chi fa quel lavoro:
+
+| PDF | Per chi |
+|---|---|
+| [roosko-manuale-uso.pdf](pdf/roosko-manuale-uso.pdf) | manuale completo |
+| [manuale-operatore-piazzale.pdf](pdf/manuale-operatore-piazzale.pdf) | operatore di piazzale |
+| [manuale-accettazione-uscite.pdf](pdf/manuale-accettazione-uscite.pdf) | ufficio pesa e accettazione |
+| [manuale-responsabile-tecnico.pdf](pdf/manuale-responsabile-tecnico.pdf) | responsabile tecnico |
+| [manuale-area-clienti.pdf](pdf/manuale-area-clienti.pdf) | cliente dell'impianto |
+| [manuale-amministrazione.pdf](pdf/manuale-amministrazione.pdf) | amministratore |
+
+Il Markdown e' la fonte. Dopo ogni modifica ai `.md` o alle schermate in `img/` si rigenerano i PDF
+con `python3 build-pdf.py` (requisiti nell'intestazione dello script) e si committano insieme.
+
 ## Come si entra
+
+![La pagina d'ingresso: personale dell'impianto o area clienti.](img/00-ingresso.png)
+
+*La pagina d'ingresso (`/it`): si sceglie se entrare come personale dell'impianto o come cliente.*
 
 | Area | Indirizzo |
 |---|---|
+| Pagina d'ingresso | `/it` (in inglese `/en`) |
 | Pannello dell'impianto | `/roosko/admin` |
 | Pagina dell'operatore | `/roosko/admin/operator` |
 | Area clienti | `/roosko/customer` (dopo l'accesso: `/roosko/customer/{codice-cliente}`) |
@@ -47,7 +71,8 @@ compare, non e' un errore dell'applicazione: manca il permesso, e va chiesto all
 5. **Lavorazione**: dall'unita' scansionata si usa «Avvia trattamento». I prodotti si registrano in
    **Lavorazioni in corso** e diventano nuove unita' con nuova etichetta.
 6. **Uscita**: in **Uscite** si crea l'uscita, si caricano le unita' e si usa «Spedisci». Per i
-   rifiuti nascono il FIR e lo scarico di registro.
+   rifiuti nascono il FIR e lo scarico di registro. Il FIR cartaceo nasce in bozza: si completano
+   numero e trasportatore nel pannello Rifiuti e poi si emette.
 
 ## Regole che valgono ovunque
 
