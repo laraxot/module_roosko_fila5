@@ -1,7 +1,18 @@
 {
     "name": "laraxot/module_roosko_fila5",
-    "description": "Roosko: orchestrazione di prodotto per impianti di trattamento e cernita rifiuti (conferimenti, lotti, stoccaggio autorizzato, trattamento, uscite, registro, RENTRI, UI operatore mobile).",
-    "keywords": ["laraxot", "laravel", "filament", "module_roosko", "waste", "rentri", "fir", "warehouse", "traceability"],
+    "description": "Modulo Roosko per Laraxot: orchestrazione di impianti di trattamento e cernita rifiuti, conferimenti, lotti, stoccaggio, uscite, registro e RENTRI.",
+    "keywords": [
+        "waste-management",
+        "recycling",
+        "rentri",
+        "warehouse",
+        "plant-management",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "homepage": "https://github.com/laraxot/module_roosko_fila5",
     "license": "MIT",
     "authors": [
@@ -36,13 +47,34 @@
     },
     "require-dev": {},
     "repositories_comment": [
-        {"type": "path", "url": "../Xot"},
-        {"type": "path", "url": "../Labeling"},
-        {"type": "path", "url": "../Weighing"},
-        {"type": "path", "url": "../Warehouse"},
-        {"type": "path", "url": "../Processing"},
-        {"type": "path", "url": "../Waste"},
-        {"type": "path", "url": "../Rentri"}
+        {
+            "type": "path",
+            "url": "../Xot"
+        },
+        {
+            "type": "path",
+            "url": "../Labeling"
+        },
+        {
+            "type": "path",
+            "url": "../Weighing"
+        },
+        {
+            "type": "path",
+            "url": "../Warehouse"
+        },
+        {
+            "type": "path",
+            "url": "../Processing"
+        },
+        {
+            "type": "path",
+            "url": "../Waste"
+        },
+        {
+            "type": "path",
+            "url": "../Rentri"
+        }
     ],
     "scripts": {
         "analyse": "vendor/bin/phpstan analyse",

@@ -1,8 +1,19 @@
 {
     "name": "Roosko",
     "alias": "roosko",
-    "description": "Prodotto Roosko: conferimenti con FIR e pesata, lotti di rifiuto in unità etichettate, stoccaggio nelle aree autorizzate, trattamento, uscite, registro e RENTRI, UI operatore di piazzale",
-    "keywords": ["roosko", "rifiuti", "impianto", "fir", "rentri", "magazzino", "tracciabilita"],
+    "description": "Modulo Roosko per Laraxot: orchestrazione di impianti di trattamento e cernita rifiuti, conferimenti, lotti, stoccaggio, uscite, registro e RENTRI.",
+    "keywords": [
+        "waste-management",
+        "recycling",
+        "rentri",
+        "warehouse",
+        "plant-management",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "active": 1,
     "order": 70,
@@ -13,7 +24,17 @@
     ],
     "aliases": {},
     "files": [],
-    "requires": ["Xot", "User", "Geo", "Labeling", "Weighing", "Warehouse", "Processing", "Waste", "Rentri"],
+    "requires": [
+        "Xot",
+        "User",
+        "Geo",
+        "Labeling",
+        "Weighing",
+        "Warehouse",
+        "Processing",
+        "Waste",
+        "Rentri"
+    ],
     "minimumCoreVersion": "10.0",
     "phpVersion": "^8.3"
 }
