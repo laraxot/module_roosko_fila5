@@ -13,6 +13,8 @@ qmd: "audit roosko stato completamento gap roadmap area cliente cantieri tenancy
 > **Stato al 2026-11-10**: questo e' l'audit iniziale (solo lettura). Lo stato verificato dopo
 > implementazione e test e' in [final-report.md](final-report.md).
 
+Audit UI/UX di front office e back office (Filament 5, impeccable, taste-skill, ui-ux-pro-max): [ui-ux.md](ui-ux.md).
+
 Indice: [final-report.md](final-report.md) (stato verificato, rischi, decisioni) · [findings.md](findings.md) (rilievi con evidenze) · [backlog.md](backlog.md) (gap P0–P3
 con criteri di accettazione) · [roadmap.md](roadmap.md) (fasi e percorso critico).
 
