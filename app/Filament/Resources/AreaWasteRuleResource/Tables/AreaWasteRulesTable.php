@@ -15,6 +15,7 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\Roosko\Models\AreaWasteRule;
 use Modules\Waste\Models\EwcCode;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class AreaWasteRulesTable extends XotBaseResourceTable
 {
@@ -36,8 +37,8 @@ class AreaWasteRulesTable extends XotBaseResourceTable
             'area' => TextColumn::make('area.code')->sortable(),
             'ewc_code' => TextColumn::make('ewc_code')->state(static fn (AreaWasteRule $record): ?string => self::ewc($record)),
             'operation' => TextColumn::make('operation')->badge(),
-            'max_storage_kg' => TextColumn::make('max_storage_kg')->numeric(3),
-            'authorized_max_storage_kg' => TextColumn::make('authorized_max_storage_kg')->numeric(3)
+            'max_storage_kg' => TextColumn::make('max_storage_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
+            'authorized_max_storage_kg' => TextColumn::make('authorized_max_storage_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)
                 ->state(static fn (AreaWasteRule $record): ?string => $record->authorizedWaste?->max_storage_kg),
             'notes' => TextColumn::make('notes')->limit(40)->toggleable(isToggledHiddenByDefault: true),
         ];

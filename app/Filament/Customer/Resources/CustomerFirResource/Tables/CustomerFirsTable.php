@@ -13,6 +13,7 @@ use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Modules\Waste\Enums\FirStatusEnum;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Niente filtri su relazioni (cantiere, soggetto): le loro opzioni leggerebbero tabelle non
@@ -30,7 +31,7 @@ class CustomerFirsTable extends XotBaseResourceTable
             'transport_started_at' => TextColumn::make('transport_started_at')->date()->sortable(),
             'producer_site' => TextColumn::make('producerSite.name'),
             'ewc_code' => TextColumn::make('ewcCode.display_code'),
-            'quantity' => TextColumn::make('quantity')->numeric(decimalPlaces: 3),
+            'quantity' => TextColumn::make('quantity')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
             'quantity_unit' => TextColumn::make('quantity_unit'),
             'status' => TextColumn::make('status')->badge()->sortable(),
         ];

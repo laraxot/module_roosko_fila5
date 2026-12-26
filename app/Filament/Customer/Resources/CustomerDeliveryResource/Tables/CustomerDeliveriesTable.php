@@ -14,6 +14,7 @@ use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Modules\Roosko\Enums\DeliveryStatusEnum;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * FIR, cantiere ed EER arrivano dalle relazioni (`fir`, `fir.producerSite`, `fir.ewcCode`):
@@ -33,7 +34,7 @@ class CustomerDeliveriesTable extends XotBaseResourceTable
             'fir_number' => TextColumn::make('fir_number')->state(static fn (Delivery $record): string => $record->fir->displayNumber()),
             'producer_site' => TextColumn::make('fir.producerSite.name'),
             'ewc_code' => TextColumn::make('fir.ewcCode.display_code'),
-            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(3)->sortable(),
+            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable(),
             'status' => TextColumn::make('status')->badge()->sortable(),
         ];
     }

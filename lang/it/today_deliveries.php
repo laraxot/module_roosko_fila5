@@ -11,4 +11,8 @@ return [
         'status' => ['label' => 'Stato'],
         'accepted_kg' => ['label' => 'Accettati (kg)'],
     ],
+    'empty_state' => [
+        'heading' => 'Nessun conferimento oggi',
+        'description' => 'I conferimenti compaiono qui quando l\'accettazione registra l\'arrivo di un carico con il suo FIR.',
+    ],
 ];

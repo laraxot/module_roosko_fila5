@@ -16,6 +16,7 @@ use Modules\Waste\Models\Fir;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class ShipmentInfolist extends XotBaseResourceInfolist
 {
@@ -41,7 +42,7 @@ class ShipmentInfolist extends XotBaseResourceInfolist
                         ->helperText(static fn (Shipment $record): ?string => self::fir($record)?->status === FirStatusEnum::DRAFT
                             ? SafeStringCastAction::cast(__('roosko::shipment_infolist.fields.fir_number.draft_help'))
                             : null),
-                    'total_kg' => TextEntry::make('total_kg')->state(static fn (Shipment $record): float => $record->totalKg())->numeric(3)->suffix(' kg'),
+                    'total_kg' => TextEntry::make('total_kg')->state(static fn (Shipment $record): float => $record->totalKg())->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'dispatched_at' => TextEntry::make('dispatched_at')->dateTime(),
                 ]),
                 'notes' => TextEntry::make('notes')->columnSpanFull(),

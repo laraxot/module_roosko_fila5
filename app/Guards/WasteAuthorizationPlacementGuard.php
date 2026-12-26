@@ -16,6 +16,7 @@ use Modules\Warehouse\Models\StockUnit;
 use Modules\Waste\Models\AuthorizedWaste;
 use Modules\Waste\Models\EwcCode;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Un lotto di rifiuto si stocca solo dove l'autorizzazione lo consente.
@@ -111,9 +112,9 @@ class WasteAuthorizationPlacementGuard implements PlacementGuardContract
     {
         return [
             'ewc' => $ewc,
-            'current' => number_format($currentKg, 3, ',', '.'),
-            'unit' => number_format($unitKg, 3, ',', '.'),
-            'limit' => number_format($limitKg, 3, ',', '.'),
+            'current' => app(FormatNumberAction::class)->execute($currentKg, FormatNumberAction::KG_MAX_DECIMALS),
+            'unit' => app(FormatNumberAction::class)->execute($unitKg, FormatNumberAction::KG_MAX_DECIMALS),
+            'limit' => app(FormatNumberAction::class)->execute($limitKg, FormatNumberAction::KG_MAX_DECIMALS),
         ];
     }
 

@@ -16,6 +16,7 @@ use Modules\Roosko\Enums\ShipmentDocumentEnum;
 use Modules\Roosko\Enums\ShipmentStatusEnum;
 use Modules\Roosko\Models\Shipment;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class ShipmentsTable extends XotBaseResourceTable
 {
@@ -40,7 +41,7 @@ class ShipmentsTable extends XotBaseResourceTable
             'document_number' => TextColumn::make('document_number')->searchable(),
             'status' => TextColumn::make('status')->badge()->sortable(),
             'items_count' => TextColumn::make('items_count')->counts('items'),
-            'total_kg' => TextColumn::make('total_kg')->numeric(3)->state(static fn (Shipment $record): float => round(SafeFloatCastAction::cast($record->getAttribute('items_sum_quantity_kg')), 3)),
+            'total_kg' => TextColumn::make('total_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->state(static fn (Shipment $record): float => round(SafeFloatCastAction::cast($record->getAttribute('items_sum_quantity_kg')), 3)),
             'dispatched_at' => TextColumn::make('dispatched_at')->dateTime()->sortable(),
         ];
     }

@@ -13,6 +13,7 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\Roosko\Filament\Resources\WasteLotResource;
 use Modules\Roosko\Models\WasteLot;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lotti (e unita') nati dall'accettazione del conferimento. Sola lettura.
@@ -41,7 +42,7 @@ class WasteLotsRelationManager extends XotBaseRelationManager
         return [
             'unit_code' => TextColumn::make('unit_code')->state(static fn (WasteLot $record): ?string => $record->stockUnit?->code),
             'unit_status' => TextColumn::make('unit_status')->badge()->state(static fn (WasteLot $record): mixed => $record->stockUnit?->status),
-            'net_weight_kg' => TextColumn::make('net_weight_kg')->numeric(3)->state(static fn (WasteLot $record): ?string => $record->stockUnit?->net_weight_kg),
+            'net_weight_kg' => TextColumn::make('net_weight_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->state(static fn (WasteLot $record): ?string => $record->stockUnit?->net_weight_kg),
             'location' => TextColumn::make('location')->state(static fn (WasteLot $record): ?string => $record->stockUnit?->location?->code),
             'classification' => TextColumn::make('classification')->badge(),
             'destination' => TextColumn::make('destination')->badge(),

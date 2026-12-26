@@ -17,6 +17,7 @@ use Modules\Roosko\Enums\LotClassificationEnum;
 use Modules\Roosko\Enums\LotDestinationEnum;
 use Modules\Roosko\Models\WasteLot;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class WasteLotsTable extends XotBaseResourceTable
 {
@@ -40,7 +41,7 @@ class WasteLotsTable extends XotBaseResourceTable
             'classification' => TextColumn::make('classification')->badge()->sortable(),
             'destination' => TextColumn::make('destination')->badge()->sortable(),
             'unit_status' => TextColumn::make('unit_status')->badge()->state(static fn (WasteLot $record): mixed => $record->stockUnit?->status),
-            'net_weight_kg' => TextColumn::make('net_weight_kg')->numeric(3)->state(static fn (WasteLot $record): ?string => $record->stockUnit?->net_weight_kg),
+            'net_weight_kg' => TextColumn::make('net_weight_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->state(static fn (WasteLot $record): ?string => $record->stockUnit?->net_weight_kg),
             'eow_batch_code' => TextColumn::make('eow_batch_code')->searchable()->toggleable(isToggledHiddenByDefault: true),
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
         ];

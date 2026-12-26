@@ -10,6 +10,7 @@ use Modules\Roosko\Filament\Actions\Concerns\NotifiesDomainErrors;
 use Modules\Roosko\Filament\Actions\Concerns\TranslatesAction;
 use Modules\Roosko\Models\Shipment;
 use Modules\Xot\Filament\Actions\XotBaseAction;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Spedisce l'uscita (DispatchShipmentAction): unita' in uscita, FIR e scarichi di registro.
@@ -37,7 +38,7 @@ class DispatchShipmentHeaderAction extends XotBaseAction
             ->modalHeading(static fn (Shipment $record): string => static::transAction('modal_heading', ['code' => $record->code]))
             ->modalDescription(static fn (Shipment $record): string => static::transAction('modal_description', [
                 'count' => $record->items()->count(),
-                'kg' => number_format($record->totalKg(), 3, ',', '.'),
+                'kg' => app(FormatNumberAction::class)->execute($record->totalKg(), FormatNumberAction::KG_MAX_DECIMALS),
             ]))
             ->action(function (Shipment $record): void {
                 $this->runDomainAction(

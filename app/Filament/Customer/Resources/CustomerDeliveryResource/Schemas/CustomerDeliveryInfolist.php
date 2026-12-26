@@ -11,6 +11,7 @@ use Filament\Schemas\Components\Section;
 use Modules\Roosko\Models\Delivery;
 use Modules\Weighing\Models\Weighing;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Dettaglio per il cliente: FIR, cantiere, pesata ed esito. Niente note di ispezione interne,
@@ -36,16 +37,16 @@ class CustomerDeliveryInfolist extends XotBaseResourceInfolist
             ]),
             'weighing' => Section::make('weighing')->schema([
                 'grid' => Grid::make(4)->schema([
-                    'fir_quantity' => TextEntry::make('fir.quantity')->numeric(3),
-                    'gross_kg' => TextEntry::make('gross_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'gross_kg'))->numeric(3)->suffix(' kg'),
-                    'tare_kg' => TextEntry::make('tare_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'tare_kg'))->numeric(3)->suffix(' kg'),
-                    'net_kg' => TextEntry::make('net_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'net_kg'))->numeric(3)->suffix(' kg'),
+                    'fir_quantity' => TextEntry::make('fir.quantity')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
+                    'gross_kg' => TextEntry::make('gross_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'gross_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'tare_kg' => TextEntry::make('tare_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'tare_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'net_kg' => TextEntry::make('net_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'net_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                 ]),
             ]),
             'acceptance' => Section::make('acceptance')->schema([
                 'grid' => Grid::make(3)->schema([
-                    'accepted_kg' => TextEntry::make('accepted_kg')->numeric(3)->suffix(' kg'),
-                    'rejected_kg' => TextEntry::make('rejected_kg')->numeric(3)->suffix(' kg'),
+                    'accepted_kg' => TextEntry::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'rejected_kg' => TextEntry::make('rejected_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'rejection_reason' => TextEntry::make('rejection_reason'),
                 ]),
             ]),

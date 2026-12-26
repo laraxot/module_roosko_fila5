@@ -102,7 +102,7 @@
                 <div class="roosko-op-code">{{ $unit->code }}</div>
                 <dl class="roosko-op-grid">
                     <dt>{{ $t('unit.ewc') }}</dt><dd>{{ $this->ewcLabel($lot) ?? '—' }}</dd>
-                    <dt>{{ $t('unit.weight') }}</dt><dd>{{ number_format((float) $unit->net_weight_kg, 3, ',', '.') }} kg</dd>
+                    <dt>{{ $t('unit.weight') }}</dt><dd>{{ app(\Modules\Xot\Actions\Number\FormatNumberAction::class)->kilograms((float) $unit->net_weight_kg) }}</dd>
                     <dt>{{ $t('unit.location') }}</dt><dd>{{ $unit->location?->code ?? '—' }}</dd>
                     <dt>{{ $t('unit.status') }}</dt><dd><x-filament::badge :color="$unit->status->getColor()">{{ $unit->status->getLabel() }}</x-filament::badge></dd>
                     @if ($lot)
@@ -133,7 +133,7 @@
                     @forelse ($this->locationUnits() as $present)
                         <button type="button" wire:click="selectUnit({{ $present->id }})" wire:key="unit-{{ $present->id }}">
                             <span>{{ $present->code }}</span>
-                            <span>{{ number_format((float) $present->net_weight_kg, 3, ',', '.') }} kg</span>
+                            <span>{{ app(\Modules\Xot\Actions\Number\FormatNumberAction::class)->kilograms((float) $present->net_weight_kg) }}</span>
                         </button>
                     @empty
                         <p>{{ $t('location.empty') }}</p>

@@ -8,7 +8,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Number;
 use Modules\Roosko\Actions\ReceiveDeliveryAction;
 use Modules\Roosko\Enums\DeliveryStatusEnum;
 use Modules\Roosko\Filament\Actions\Concerns\NotifiesDomainErrors;
@@ -23,6 +22,7 @@ use Modules\Weighing\Models\Scale;
 use Modules\Xot\Actions\Cast\SafeFloatCastAction;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Registra l'arrivo di un carico (ReceiveDeliveryAction) e apre la pagina del conferimento.
@@ -155,7 +155,7 @@ class ReceiveDeliveryHeaderAction extends XotBaseAction
     private static function firLabel(Fir $fir): string
     {
         $quantity = is_numeric($fir->quantity)
-            ? Number::format((float) $fir->quantity, precision: 0, locale: app()->getLocale()).' '.$fir->quantity_unit->value
+            ? app(FormatNumberAction::class)->execute((float) $fir->quantity, FormatNumberAction::KG_MAX_DECIMALS).' '.$fir->quantity_unit->value
             : null;
 
         return implode(' · ', array_filter([

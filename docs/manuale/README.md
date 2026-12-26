@@ -52,10 +52,18 @@ con `python3 build-pdf.py` (requisiti nell'intestazione dello script) e si commi
 | Area | Indirizzo |
 |---|---|
 | Pagina d'ingresso | `/it` (in inglese `/en`) |
+| Pannello principale (una scheda per ogni area di lavoro) | `/admin` |
 | Pannello dell'impianto | `/roosko/admin` |
 | Pagina dell'operatore | `/roosko/admin/operator` |
 | Area clienti | `/roosko/customer` (dopo l'accesso: `/roosko/customer/{codice-cliente}`) |
 | Pannelli di gestione dei moduli | `/waste/admin`, `/warehouse/admin`, `/weighing/admin`, `/labeling/admin`, `/processing/admin`, `/rentri/admin` |
+
+Sulla pagina di accesso, sotto «Accedi», c'e' scritto in quale area si sta entrando: «Personale
+dell'impianto» o «Area clienti», gli stessi nomi della pagina d'ingresso.
+
+Chi lavora su piu' pannelli parte dal **pannello principale** (`/admin`): una scheda per ogni area
+(Impianto, Magazzino, Lavorazioni, Pesate, Etichette, Rifiuti e registri, RENTRI) con una riga su
+cosa ci si fa e il pulsante «Apri». Le stesse aree sono nel menu a sinistra.
 
 Ogni utente vede solo i pannelli per cui ha un ruolo. Se una voce di menu o un pulsante non
 compare, non e' un errore dell'applicazione: manca il permesso, e va chiesto all'amministratore.

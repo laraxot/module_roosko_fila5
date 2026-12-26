@@ -11,6 +11,7 @@ use Filament\Schemas\Components\Section;
 use Modules\Roosko\Actions\GetCustomerSiteDeliveredKgAction;
 use Modules\Waste\Models\OperatorSite;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class CustomerSiteInfolist extends XotBaseResourceInfolist
 {
@@ -33,7 +34,7 @@ class CustomerSiteInfolist extends XotBaseResourceInfolist
                 ->schema([
                     'delivered_kg' => TextEntry::make('delivered_kg')
                         ->state(static fn (OperatorSite $record): float => app(GetCustomerSiteDeliveredKgAction::class)->execute([$record->id])[$record->id] ?? 0.0)
-                        ->numeric(3)
+                        ->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)
                         ->suffix(' kg'),
                 ]),
         ];

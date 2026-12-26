@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Roosko\Exceptions;
 
+use Modules\Xot\Actions\Number\FormatNumberAction;
+
 /**
  * Conferimento non lavorabile: FIR gia' in carico, impianto sbagliato, pesata mancante,
  * unita' che non tornano con i kg accettati.
@@ -33,8 +35,8 @@ class DeliveryException extends RooskoException
     public static function unitsMismatch(float $unitsKg, float $acceptedKg): self
     {
         return new self(self::translated('delivery.units_mismatch', [
-            'units' => number_format($unitsKg, 3, ',', '.'),
-            'accepted' => number_format($acceptedKg, 3, ',', '.'),
+            'units' => app(FormatNumberAction::class)->execute($unitsKg, FormatNumberAction::KG_MAX_DECIMALS),
+            'accepted' => app(FormatNumberAction::class)->execute($acceptedKg, FormatNumberAction::KG_MAX_DECIMALS),
         ]));
     }
 

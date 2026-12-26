@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Modules\Roosko\Filament\Widgets;
 
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Roosko\Filament\Resources\DeliveryResource;
 use Modules\Roosko\Models\Delivery;
 use Modules\Roosko\Filament\Widgets\Concerns\ReadOnlyTableWidget;
 use Modules\Xot\Filament\Widgets\XotBaseTableWidget;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Conferimenti arrivati oggi, con stato: il colpo d'occhio del responsabile di piazzale.
@@ -25,6 +27,15 @@ class TodayDeliveriesWidget extends XotBaseTableWidget
     }
 
     protected static ?int $sort = 3;
+
+    #[\Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateIcon('heroicon-o-truck')
+            ->emptyStateHeading(static::trans('empty_state.heading'))
+            ->emptyStateDescription(static::trans('empty_state.description'));
+    }
 
     protected int|string|array $columnSpan = 'full';
 
@@ -47,7 +58,7 @@ class TodayDeliveriesWidget extends XotBaseTableWidget
             'arrived_at' => TextColumn::make('arrived_at')->time('H:i'),
             'fir_number' => TextColumn::make('fir_number')->state(static fn (Delivery $record): string => $record->fir->displayNumber()),
             'status' => TextColumn::make('status')->badge(),
-            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(3),
+            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
         ];
     }
 

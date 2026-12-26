@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 return [
-    'table' => ['heading' => 'Giacenza per codice EER'],
+    'table' => ['heading' => 'In piazzale per codice EER'],
     'fields' => [
         'warehouse' => ['label' => 'Magazzino'],
-        'ewc_code' => ['label' => 'EER'],
-        'description' => ['label' => 'Descrizione'],
-        'is_hazardous' => ['label' => 'Pericoloso'],
+        'ewc_code' => ['label' => 'Codice EER'],
         'units_count' => ['label' => 'Unità'],
         'stock_kg' => ['label' => 'Giacenza (kg)'],
-        'authorized_max_kg' => ['label' => 'Limite autorizzato (kg)'],
-        'usage_pct' => ['label' => 'Uso'],
+    ],
+    'empty_state' => [
+        'heading' => 'Nessuna unità in giacenza',
+        'description' => 'Le unità compaiono qui quando un conferimento accettato viene stoccato in una posizione.',
     ],
 ];

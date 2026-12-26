@@ -42,6 +42,7 @@ class GetPlantStockSummaryAction
         return $ewcCodes
             ->map(static fn (EwcCode $ewc): StockSummaryRowData => StockSummaryRowData::make(
                 warehouseId: $warehouse->id,
+                warehouseCode: $warehouse->code,
                 ewcCodeId: $ewc->id,
                 ewcCode: $ewc->code,
                 description: (string) $ewc->description,

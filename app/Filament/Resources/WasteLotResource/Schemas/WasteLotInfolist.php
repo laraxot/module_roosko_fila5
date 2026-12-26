@@ -17,6 +17,7 @@ use Modules\Waste\Enums\HazardPropertyEnum;
 use Modules\Waste\Models\EwcCode;
 use Modules\Waste\Models\Fir;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lotto + unita' che lo contiene (codice, stato, peso, posizione) + tracciabilita' a monte:
@@ -51,7 +52,7 @@ class WasteLotInfolist extends XotBaseResourceInfolist
                     'unit_code' => TextEntry::make('stockUnit.code')->copyable(),
                     'unit_status' => TextEntry::make('stockUnit.status')->badge(),
                     'unit_container' => TextEntry::make('stockUnit.container_type')->badge(),
-                    'unit_net_weight_kg' => TextEntry::make('stockUnit.net_weight_kg')->numeric(3)->suffix(' kg'),
+                    'unit_net_weight_kg' => TextEntry::make('stockUnit.net_weight_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'unit_location' => TextEntry::make('stockUnit.location.code'),
                     'unit_received_at' => TextEntry::make('stockUnit.received_at')->dateTime(),
                 ]),
@@ -104,7 +105,7 @@ class WasteLotInfolist extends XotBaseResourceInfolist
             self::ewcLabel($lot->ewc_code_id),
             $delivery?->code,
             $fir === null ? null : 'FIR '.($fir->number ?? '#'.$fir->id),
-            $share === null ? null : number_format($share * 100, 1, ',', '.').' %',
+            $share === null ? null : app(FormatNumberAction::class)->percentage($share * 100),
         ]);
 
         return implode(' · ', $parts);

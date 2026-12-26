@@ -18,6 +18,7 @@ use Modules\Roosko\Actions\GetCustomerSiteDeliveredKgAction;
 use Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource;
 use Modules\Waste\Models\OperatorSite;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * La creazione sta nell'intestazione della pagina (XotBaseListRecords), non della tabella.
@@ -39,7 +40,7 @@ class CustomerSitesTable extends XotBaseResourceTable
             'is_active' => IconColumn::make('is_active')->boolean(),
             'delivered_kg' => TextColumn::make('delivered_kg')
                 ->state(static fn (OperatorSite $record): float => self::deliveredKg()[$record->id] ?? 0.0)
-                ->numeric(3),
+                ->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
         ];
     }
 

@@ -9,12 +9,12 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
-use Illuminate\Support\Number;
 use Modules\Roosko\Models\Delivery;
 use Modules\Waste\Models\EwcCode;
 use Modules\Waste\Models\Fir;
 use Modules\Weighing\Models\Weighing;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class DeliveryInfolist extends XotBaseResourceInfolist
 {
@@ -38,16 +38,16 @@ class DeliveryInfolist extends XotBaseResourceInfolist
             ]),
             'weighing' => Section::make('weighing')->schema([
                 'grid' => Grid::make(4)->schema([
-                    'gross_kg' => TextEntry::make('gross_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'gross_kg'))->numeric(3)->suffix(' kg'),
-                    'tare_kg' => TextEntry::make('tare_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'tare_kg'))->numeric(3)->suffix(' kg'),
-                    'net_kg' => TextEntry::make('net_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'net_kg'))->numeric(3)->suffix(' kg'),
+                    'gross_kg' => TextEntry::make('gross_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'gross_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'tare_kg' => TextEntry::make('tare_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'tare_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'net_kg' => TextEntry::make('net_kg')->state(static fn (Delivery $record): ?float => self::weight($record, 'net_kg'))->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'fir_quantity' => TextEntry::make('fir_quantity')->state(static fn (Delivery $record): ?string => self::firQuantity($record)),
                 ]),
             ]),
             'acceptance' => Section::make('acceptance')->schema([
                 'grid' => Grid::make(3)->schema([
-                    'accepted_kg' => TextEntry::make('accepted_kg')->numeric(3)->suffix(' kg'),
-                    'rejected_kg' => TextEntry::make('rejected_kg')->numeric(3)->suffix(' kg'),
+                    'accepted_kg' => TextEntry::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    'rejected_kg' => TextEntry::make('rejected_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'rejection_reason' => TextEntry::make('rejection_reason'),
                 ]),
                 'inspection_notes' => TextEntry::make('inspection_notes')->columnSpanFull(),
@@ -76,8 +76,8 @@ class DeliveryInfolist extends XotBaseResourceInfolist
             return null;
         }
 
-        // Stesso formato delle pesate (1.800,000 kg), con l'unita' dichiarata sul FIR e "stimata" se lo e'.
-        $quantity = Number::format((float) $fir->quantity, precision: 3, locale: app()->getLocale()).' '.$fir->quantity_unit->value;
+        // Stesso formato delle pesate (FormatNumberAction, fino al grammo), con l'unita' dichiarata sul FIR e "stimata" se lo e'.
+        $quantity = app(FormatNumberAction::class)->execute((float) $fir->quantity, FormatNumberAction::KG_MAX_DECIMALS).' '.$fir->quantity_unit->value;
 
         return $fir->is_quantity_estimated ? $quantity.' ('.__('roosko::delivery_infolist.fields.fir_quantity.estimated').')' : $quantity;
     }

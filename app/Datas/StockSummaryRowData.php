@@ -9,11 +9,13 @@ use Spatie\LaravelData\Data;
 /**
  * Giacenza di un codice EER in un magazzino, confrontata con il limite istantaneo
  * autorizzato (somma dei `max_storage_kg` dei codici autorizzati mappati sulle aree).
+ * Lo stato rispetto alle soglie e' CapacityUsageStateEnum (GetAuthorizedCapacityAction).
  */
 class StockSummaryRowData extends Data
 {
     public function __construct(
         public readonly int $warehouseId,
+        public readonly string $warehouseCode,
         public readonly int $ewcCodeId,
         public readonly string $ewcCode,
         public readonly string $description,
@@ -26,6 +28,7 @@ class StockSummaryRowData extends Data
 
     public static function make(
         int $warehouseId,
+        string $warehouseCode,
         int $ewcCodeId,
         string $ewcCode,
         string $description,
@@ -36,6 +39,7 @@ class StockSummaryRowData extends Data
     ): self {
         return new self(
             warehouseId: $warehouseId,
+            warehouseCode: $warehouseCode,
             ewcCodeId: $ewcCodeId,
             ewcCode: $ewcCode,
             description: $description,
@@ -55,29 +59,6 @@ class StockSummaryRowData extends Data
         }
 
         return round($stockKg / $limitKg * 100, 2);
-    }
-
-    /**
-     * Colore Filament per una % d'uso: sotto `warning` success, poi warning, da `danger` danger.
-     */
-    public static function usageColor(?float $usagePct, float $warning, float $danger): string
-    {
-        return match (true) {
-            $usagePct === null => 'gray',
-            $usagePct >= $danger => 'danger',
-            $usagePct >= $warning => 'warning',
-            default => 'success',
-        };
-    }
-
-    /** Colore con le soglie `roosko.authorization_usage_thresholds`. */
-    public static function configuredUsageColor(?float $usagePct): string
-    {
-        $thresholds = config('roosko.authorization_usage_thresholds', []);
-        $warning = \is_array($thresholds) && is_numeric($thresholds['warning'] ?? null) ? (float) $thresholds['warning'] : 80.0;
-        $danger = \is_array($thresholds) && is_numeric($thresholds['danger'] ?? null) ? (float) $thresholds['danger'] : 95.0;
-
-        return self::usageColor($usagePct, $warning, $danger);
     }
 
     /** Chiave stabile della riga per le tabelle Filament a dati custom. */

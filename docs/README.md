@@ -111,9 +111,24 @@ stesso codice autorizzato) + unità > `authorized_wastes.max_storage_kg`. Il mot
 
 ## Pannello e UI
 
-Pannello `roosko::admin` (`/roosko/admin`): dashboard con `AuthorizationUsageWidget` (soglie in
-`roosko.authorization_usage_thresholds`), `PlantStockByEwcWidget`, `TodayDeliveriesWidget`;
-resource `DeliveryResource` (registra arrivo, pesa tara, accetta con repeater delle unità, respingi),
+Pannello `roosko::admin` (`/roosko/admin`): la dashboard parte da «cosa c'e' da fare adesso?»:
+1. `PlantTodoWidget` «Da fare»: conteggi da `GetPlantTodoCountsAction` (conferimenti aperti, unita' in
+   quarantena, FIR in bozza, trasmissioni RENTRI fallite, lavorazioni in corso, codici oltre soglia), ognuno
+   col link alla lista gia' filtrata, anche in altri pannelli. Una voce compare solo se l'utente vede quei
+   record (`viewAny`) ed entra nel pannello (`canAccessPanel`). Grigio a zero; ambra lavoro da fare, rosso
+   errori e codici quasi pieni, azzurro lavoro in corso.
+2. `AuthorizedCapacityWidget`: un codice EER per riga, dal piu' pieno (`GetAuthorizedCapacityAction`), con
+   lo stato `CapacityUsageStateEnum` (regolare, attenzione, quasi pieno, pieno). Soglie in
+   `roosko.authorization_usage_thresholds` (`warning` 80, `danger` 95); il pieno e' il 100%, dove il guard
+   di stoccaggio rifiuta le unita'. Solo gli stati da guardare hanno colore.
+3. `TodayDeliveriesWidget`: conferimenti di oggi.
+4. `PlantStockByEwcWidget`: cosa c'e' in piazzale per codice EER (solo codici con giacenza; la colonna
+   magazzino solo se ce n'e' piu' di uno).
+
+Numeri: `Modules\Xot\Actions\Number\FormatNumberAction`, nella lingua dell'utente; pesi fino al grammo
+senza zeri finali, totali e limiti in kg interi, percentuali con un decimale.
+
+Resource: `DeliveryResource` (registra arrivo, pesa tara, accetta con repeater delle unità, respingi),
 `WasteLotResource` (view con unità, posizione, tracciabilità a monte), `ShipmentResource` (righe con
 carico da scansione, spedisci), `AreaWasteRuleResource`.
 

@@ -9,6 +9,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class CustomerFirInfolist extends XotBaseResourceInfolist
 {
@@ -38,7 +39,7 @@ class CustomerFirInfolist extends XotBaseResourceInfolist
                     'ewc_code' => TextEntry::make('ewcCode.display_code'),
                     'ewc_description' => TextEntry::make('ewcCode.description'),
                     'operation' => TextEntry::make('operation')->badge(),
-                    'quantity' => TextEntry::make('quantity')->numeric(decimalPlaces: 3),
+                    'quantity' => TextEntry::make('quantity')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
                     'quantity_unit' => TextEntry::make('quantity_unit'),
                     'is_quantity_estimated' => IconEntry::make('is_quantity_estimated')->boolean(),
                 ])
@@ -48,7 +49,7 @@ class CustomerFirInfolist extends XotBaseResourceInfolist
                     'transport_started_at' => TextEntry::make('transport_started_at')->dateTime(),
                     'arrived_at' => TextEntry::make('arrived_at')->dateTime(),
                     'acceptance' => TextEntry::make('acceptance')->badge(),
-                    'accepted_quantity_kg' => TextEntry::make('accepted_quantity_kg')->numeric(decimalPlaces: 3)->suffix(' kg'),
+                    'accepted_quantity_kg' => TextEntry::make('accepted_quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
                     'rejection_reason' => TextEntry::make('rejection_reason')->columnSpanFull(),
                 ])
                 ->columns(2),

@@ -19,6 +19,7 @@ use Modules\Roosko\Models\ShipmentItem;
 use Modules\Roosko\Models\WasteLot;
 use Modules\Warehouse\Models\StockUnit;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Righe dell'uscita: carico con scansione/codice (AddShipmentItemHeaderAction), rimozione
@@ -39,7 +40,7 @@ class ShipmentItemsRelationManager extends XotBaseRelationManager
         return [
             'unit_code' => TextColumn::make('stockUnit.code'),
             'ewc_code' => TextColumn::make('ewc_code')->state(static fn (ShipmentItem $record): ?string => self::ewc($record)),
-            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(3),
+            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
             'unit_status' => TextColumn::make('stockUnit.status')->badge(),
         ];
     }

@@ -29,8 +29,9 @@ return [
     ],
 
     /*
-     * Soglie (% del limite istantaneo autorizzato) per il colore delle stat di
-     * AuthorizationUsageWidget: sotto `warning` verde, poi giallo, da `danger` rosso.
+     * Soglie (% del limite istantaneo autorizzato) dello stato dei codici EER in dashboard
+     * (GetAuthorizedCapacityAction, CapacityUsageStateEnum): da `warning` «Attenzione», da `danger`
+     * «Quasi pieno». Il pieno (100%) non e' configurabile: li' il guard di stoccaggio rifiuta le unita'.
      */
     'authorization_usage_thresholds' => [
         'warning' => 80.0,

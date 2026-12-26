@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 return [
-    'table' => ['heading' => 'Stock by EWC code'],
+    'table' => ['heading' => 'On site by EWC code'],
     'fields' => [
         'warehouse' => ['label' => 'Warehouse'],
-        'ewc_code' => ['label' => 'EWC'],
-        'description' => ['label' => 'Description'],
-        'is_hazardous' => ['label' => 'Hazardous'],
+        'ewc_code' => ['label' => 'EWC code'],
         'units_count' => ['label' => 'Units'],
         'stock_kg' => ['label' => 'Stock (kg)'],
-        'authorized_max_kg' => ['label' => 'Authorized limit (kg)'],
-        'usage_pct' => ['label' => 'Usage'],
+    ],
+    'empty_state' => [
+        'heading' => 'No units in stock',
+        'description' => 'Units show up here once an accepted delivery is stored in a location.',
     ],
 ];

@@ -7,6 +7,7 @@ namespace Modules\Roosko\Tests\Unit;
 use Modules\Roosko\Actions\AddShipmentItemAction;
 use Modules\Roosko\Actions\GenerateDocumentCodeAction;
 use Modules\Roosko\Datas\StockSummaryRowData;
+use Modules\Roosko\Enums\CapacityUsageStateEnum;
 use Modules\Roosko\Enums\DeliveryStatusEnum;
 use Modules\Roosko\Enums\LotClassificationEnum;
 use Modules\Roosko\Enums\LotDestinationEnum;
@@ -64,13 +65,14 @@ describe('calcoli', function (): void {
         Assert::assertNull(StockSummaryRowData::percentage(100.0, 0.0));
     });
 
-    test('colore per soglia', function (?float $usage, string $color): void {
-        Assert::assertSame($color, StockSummaryRowData::usageColor($usage, 80.0, 95.0));
+    test('stato del limite autorizzato per soglia', function (float $usage, CapacityUsageStateEnum $state): void {
+        Assert::assertSame($state, CapacityUsageStateEnum::fromUsage($usage, 80.0, 95.0));
     })->with([
-        [null, 'gray'],
-        [10.0, 'success'],
-        [80.0, 'warning'],
-        [95.0, 'danger'],
-        [120.0, 'danger'],
+        [10.0, CapacityUsageStateEnum::REGULAR],
+        [79.99, CapacityUsageStateEnum::REGULAR],
+        [80.0, CapacityUsageStateEnum::WARNING],
+        [95.0, CapacityUsageStateEnum::CRITICAL],
+        [100.0, CapacityUsageStateEnum::FULL],
+        [120.0, CapacityUsageStateEnum::FULL],
     ]);
 });

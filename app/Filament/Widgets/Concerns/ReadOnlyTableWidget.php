@@ -33,6 +33,16 @@ trait ReadOnlyTableWidget
     }
 
     /**
+     * Niente azioni nella barra della tabella (cambio lista/griglia compreso): un riepilogo ha una vista sola.
+     *
+     * @return array<string, Action>
+     */
+    public function getTableToolbarActions(): array
+    {
+        return [];
+    }
+
+    /**
      * @return array<string, never>
      */
     #[\Override]

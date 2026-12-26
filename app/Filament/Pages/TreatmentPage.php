@@ -14,6 +14,7 @@ use Modules\Processing\Models\ProcessingOrder;
 use Modules\Roosko\Filament\Actions\CompleteTreatmentTableAction;
 use Modules\Roosko\Filament\Actions\RegisterTreatmentProductTableAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lavorazioni in corso: gli ordini di Processing `in_progress` (avviati da "Avvia trattamento"
@@ -72,8 +73,8 @@ class TreatmentPage extends XotBasePage implements HasTable
                 'machine_name' => TextColumn::make('machine_name')
                     ->state(static fn (ProcessingOrder $record): string => $record->machine->name),
                 'operation_code' => TextColumn::make('operation_code')->badge(),
-                'input_total_kg' => TextColumn::make('input_total_kg')->numeric(3)->default(0),
-                'output_total_kg' => TextColumn::make('output_total_kg')->numeric(3)->default(0),
+                'input_total_kg' => TextColumn::make('input_total_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->default(0),
+                'output_total_kg' => TextColumn::make('output_total_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->default(0),
                 'started_at' => TextColumn::make('started_at')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->defaultSort('started_at')

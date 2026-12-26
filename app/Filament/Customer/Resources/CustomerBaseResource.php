@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Roosko\Actions\GetCustomerOperatorIdsAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Base delle resource dell'area clienti (`roosko::customer`).
@@ -84,6 +85,6 @@ abstract class CustomerBaseResource extends XotBaseResource
     #[\Override]
     public static function getNavigationBadge(): ?string
     {
-        return number_format(static::getEloquentQuery()->count(), 0, ',', '.');
+        return app(FormatNumberAction::class)->execute(static::getEloquentQuery()->count());
     }
 }

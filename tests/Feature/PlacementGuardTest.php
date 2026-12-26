@@ -75,7 +75,7 @@ describe('WasteAuthorizationPlacementGuard', function (): void {
         $reason = app(WasteAuthorizationPlacementGuard::class)->deny($second, $plant->storageLocation);
 
         Assert::assertIsString($reason);
-        Assert::assertStringContainsString('1.500,000', $reason);
+        Assert::assertStringContainsString('1.500', $reason);
         expect(static fn () => app(StoreLotAction::class)->execute($second, $plant->storageLocation))->toThrow(LotException::class);
     });
 

@@ -11,6 +11,7 @@ use Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource;
 use Modules\Waste\Models\OperatorSite;
 use Modules\Roosko\Filament\Widgets\Concerns\ReadOnlyTableWidget;
 use Modules\Xot\Filament\Widgets\XotBaseTableWidget;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Kg accettati nel mese corrente per cantiere del cliente. I cantieri vengono dalla query della
@@ -43,7 +44,7 @@ class CustomerMonthlyKgWidget extends XotBaseTableWidget
         return [
             'site' => TextColumn::make('site'),
             'rentri_site_number' => TextColumn::make('rentri_site_number'),
-            'delivered_kg' => TextColumn::make('delivered_kg')->numeric(3)->suffix(' kg'),
+            'delivered_kg' => TextColumn::make('delivered_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
         ];
     }
 

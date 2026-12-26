@@ -4,20 +4,19 @@ declare(strict_types=1);
 
 namespace Modules\Roosko\Filament\Widgets;
 
-use Modules\Roosko\Models\WasteLot;
-use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Enums\Alignment;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Support\Collection;
-use Modules\Roosko\Actions\GetPlantStockSummaryAction;
+use Modules\Roosko\Actions\ListPlantStockAction;
 use Modules\Roosko\Datas\StockSummaryRowData;
-use Modules\Warehouse\Models\Warehouse;
 use Modules\Roosko\Filament\Widgets\Concerns\ReadOnlyTableWidget;
+use Modules\Roosko\Models\WasteLot;
 use Modules\Xot\Filament\Widgets\XotBaseTableWidget;
 
 /**
- * Giacenza per codice EER di tutti i magazzini attivi, con limite autorizzato e % d'uso
- * (GetPlantStockSummaryAction). Tabella a dati custom (`records()`): le righe non sono modelli.
+ * Cosa c'e' in piazzale: unita' e kg per codice EER, solo i codici con giacenza (ListPlantStockAction).
+ * Limiti e percentuali stanno in AuthorizedCapacityWidget; il magazzino compare solo se ce n'e' piu' di uno.
+ * Tabella a dati custom (`records()`): le righe non sono modelli.
  */
 class PlantStockByEwcWidget extends XotBaseTableWidget
 {
@@ -28,7 +27,7 @@ class PlantStockByEwcWidget extends XotBaseTableWidget
         return auth()->user()?->can('viewAny', WasteLot::class) ?? false;
     }
 
-    protected static ?int $sort = 1;
+    protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';
 
@@ -38,63 +37,51 @@ class PlantStockByEwcWidget extends XotBaseTableWidget
         return $table
             ->records(fn (): array => $this->rows())
             ->columns(array_values($this->getTableColumns()))
-            ->paginated(false);
+            ->paginated(false)
+            ->stackedOnMobile()
+            ->emptyStateIcon('heroicon-o-cube')
+            ->emptyStateHeading(static::trans('empty_state.heading'))
+            ->emptyStateDescription(static::trans('empty_state.description'));
     }
 
     /**
-     * @return array<string, TextColumn|IconColumn>
+     * @return array<string, TextColumn>
      */
     #[\Override]
     protected function getTableColumns(): array
     {
         return [
-            'warehouse' => TextColumn::make('warehouse'),
-            'ewc_code' => TextColumn::make('ewc_code'),
-            'description' => TextColumn::make('description')->limit(60)->wrap(),
-            // Il pericoloso e' l'avviso (triangolo ambra), il non pericoloso un trattino neutro: con il booleano
-            // di default il pericoloso compariva come spunta verde.
-            'is_hazardous' => IconColumn::make('is_hazardous')
-                ->boolean()
-                ->trueIcon('heroicon-o-exclamation-triangle')
-                ->trueColor('warning')
-                ->falseIcon('heroicon-o-minus')
-                ->falseColor('gray'),
-            'units_count' => TextColumn::make('units_count')->numeric(),
-            'stock_kg' => TextColumn::make('stock_kg')->numeric(3),
-            'authorized_max_kg' => TextColumn::make('authorized_max_kg')->numeric(3),
-            'usage_pct' => TextColumn::make('usage_pct')
-                ->numeric(1)
-                ->suffix(' %')
-                ->badge()
-                ->color(static fn (mixed $state): string => StockSummaryRowData::configuredUsageColor(is_numeric($state) ? (float) $state : null)),
+            'warehouse' => TextColumn::make('warehouse')
+                ->visible(static fn (): bool => app(ListPlantStockAction::class)->activeWarehousesCount() > 1),
+            // Il pericoloso e' l'avviso (triangolo ambra) accanto al codice con l'asterisco ufficiale.
+            'ewc_code' => TextColumn::make('ewc_code')
+                ->weight('medium')
+                ->description(static fn (array $record): string => \is_string($record['description'] ?? null) ? $record['description'] : '')
+                ->wrap()
+                ->icon(static fn (array $record): ?string => ($record['is_hazardous'] ?? false) === true ? 'heroicon-o-exclamation-triangle' : null)
+                ->iconColor('warning'),
+            'units_count' => TextColumn::make('units_count')->numeric()->alignment(Alignment::End),
+            // Totale per codice: chili interi (FormatNumberAction, regola dei riepiloghi).
+            'stock_kg' => TextColumn::make('stock_kg')->numeric(maxDecimalPlaces: 0)->alignment(Alignment::End),
         ];
     }
 
     /**
-     * @return array<string, array<string, string|int|float|bool|null>>
+     * @return array<string, array<string, string|int|float|bool>>
      */
     private function rows(): array
     {
-        $rows = [];
-        /** @var \Illuminate\Database\Eloquent\Collection<int, Warehouse> $warehouses */
-        $warehouses = Warehouse::query()->where('is_active', true)->orderBy('code')->get();
-        foreach ($warehouses as $warehouse) {
-            /** @var Collection<int, StockSummaryRowData> $summary */
-            $summary = app(GetPlantStockSummaryAction::class)->execute($warehouse);
-            foreach ($summary as $row) {
-                $rows[$row->key()] = [
-                    'warehouse' => $warehouse->code,
-                    'ewc_code' => $row->ewcCode.($row->isHazardous ? '*' : ''),
-                    'description' => $row->description,
-                    'is_hazardous' => $row->isHazardous,
-                    'units_count' => $row->unitsCount,
-                    'stock_kg' => $row->stockKg,
-                    'authorized_max_kg' => $row->authorizedMaxKg,
-                    'usage_pct' => $row->usagePct,
-                ];
-            }
-        }
-
-        return $rows;
+        return app(ListPlantStockAction::class)->execute()
+            ->filter(static fn (StockSummaryRowData $row): bool => $row->unitsCount > 0)
+            ->mapWithKeys(static fn (StockSummaryRowData $row): array => [$row->key() => [
+                'id' => $row->key(),
+                'warehouse' => $row->warehouseCode,
+                'ewc_code' => $row->ewcCode.($row->isHazardous ? '*' : ''),
+                'description' => $row->description,
+                'is_hazardous' => $row->isHazardous,
+                'units_count' => $row->unitsCount,
+                'stock_kg' => $row->stockKg,
+            ]])
+            ->all();
     }
 }

@@ -16,6 +16,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Modules\Roosko\Enums\DeliveryStatusEnum;
 use Modules\Roosko\Models\Delivery;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class DeliveriesTable extends XotBaseResourceTable
 {
@@ -38,8 +39,8 @@ class DeliveriesTable extends XotBaseResourceTable
             'arrived_at' => TextColumn::make('arrived_at')->dateTime()->sortable(),
             'fir_number' => TextColumn::make('fir_number')->state(static fn (Delivery $record): string => $record->fir->displayNumber()),
             'status' => TextColumn::make('status')->badge()->sortable(),
-            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(3)->sortable(),
-            'rejected_kg' => TextColumn::make('rejected_kg')->numeric(3)->toggleable(isToggledHiddenByDefault: true),
+            'accepted_kg' => TextColumn::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable(),
+            'rejected_kg' => TextColumn::make('rejected_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->toggleable(isToggledHiddenByDefault: true),
             'analysis_required' => IconColumn::make('analysis_required')->boolean(),
         ];
     }
