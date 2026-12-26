@@ -47,8 +47,7 @@ test('grafo a diamante: quota dell\'origine = somma dei cammini', function (): v
 
     $rows = app(TraceLotOriginAction::class)->execute($product);
 
-    Assert::assertCount(1, $rows);
-    $row = $rows->first();
+    $row = $rows->sole();
     Assert::assertSame($x->id, $row['unit']->id);
     Assert::assertEqualsWithDelta(1.0, $row['share'], 0.000001);
     Assert::assertSame($origin['delivery']->id, $row['delivery']?->id);

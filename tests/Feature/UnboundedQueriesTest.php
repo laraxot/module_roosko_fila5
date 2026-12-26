@@ -94,6 +94,7 @@ test('select FIR della ricezione: niente FIR in stato finale, in uscita o con co
 
     $options = (new \ReflectionMethod(ReceiveDeliveryHeaderAction::class, 'firOptions'))->invoke(null);
 
+    Assert::assertIsArray($options);
     Assert::assertArrayHasKey($free->id, $options);
     Assert::assertArrayNotHasKey($accepted->id, $options);
     Assert::assertArrayNotHasKey($open->id, $options);
@@ -137,7 +138,7 @@ describe('pannello cliente', function (): void {
         $sql = CustomerDeliveryResource::getEloquentQuery()->toSql();
 
         Assert::assertStringContainsString('select', mb_strtolower(substr($sql, 20)));
-        Assert::assertSame([$flow['delivery']->id], array_map(intval(...), CustomerDeliveryResource::getEloquentQuery()->pluck('id')->all()));
+        Assert::assertSame($flow['delivery']->id, CustomerDeliveryResource::getEloquentQuery()->sole()->getKey());
     });
 
     test('kg per cantiere: una sola query per tutti i cantieri, solo FIR del produttore titolare', function (): void {

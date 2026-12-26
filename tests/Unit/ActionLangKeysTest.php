@@ -8,6 +8,8 @@ use Modules\Roosko\Tests\TestCase;
 use Modules\Xot\Actions\GetTransKeyAction;
 use PHPUnit\Framework\Assert;
 
+use function Safe\glob;
+
 /*
  * Ogni Filament action di Roosko trova il suo file lang con la chiave ricavata dalla classe
  * (GetTransKeyAction): "Nuova uscita" mostrava le chiavi grezze perche' la classe
@@ -26,7 +28,7 @@ test('la chiave lang di :dataset esiste in it ed en', function (string $class): 
     }
 })->with(array_map(
     static fn (string $path): string => basename($path, '.php'),
-    glob(__DIR__.'/../../app/Filament/Actions/*Action.php') ?: [],
+    glob(__DIR__.'/../../app/Filament/Actions/*Action.php'),
 ));
 
 test('Nuova uscita risolve a roosko::shipment_header', function (): void {

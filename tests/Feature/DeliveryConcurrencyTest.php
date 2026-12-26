@@ -116,7 +116,7 @@ describe('un FIR = un conferimento aperto', function (): void {
         Delivery::factory()->create($attributes)->delete();
         $open = Delivery::factory()->create($attributes);
 
-        Assert::assertSame($fir->id, (int) $open->refresh()->getAttribute('open_fir_id'));
+        Assert::assertSame($fir->id, $open->refresh()->open_fir_id);
     });
 
     test('un FIR in stato finale non si conferisce', function (string $status): void {

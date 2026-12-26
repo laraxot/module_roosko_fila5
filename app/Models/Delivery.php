@@ -39,6 +39,7 @@ use Modules\Weighing\Models\Weighing;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
+ * @property-read int|null $open_fir_id colonna generata: fir_id finche' il conferimento e' vivo (indice unique "un FIR = un conferimento aperto")
  * @property-read Fir $fir
  * @property-read OperatorSite $plantSite
  * @property-read Warehouse $warehouse
@@ -135,6 +136,7 @@ class Delivery extends BaseModel
             'plant_site_id' => 'integer',
             'warehouse_id' => 'integer',
             'weighing_id' => 'integer',
+            'open_fir_id' => 'integer',
             'status' => DeliveryStatusEnum::class,
             'arrived_at' => 'immutable_datetime',
             'accepted_kg' => 'decimal:3',

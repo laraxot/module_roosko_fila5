@@ -24,6 +24,7 @@ use Modules\User\Models\Role;
 use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
 use Modules\Waste\Enums\WasteOperationEnum;
+use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
 use PHPUnit\Framework\Assert;
 
 use function Pest\Laravel\actingAs;
@@ -55,7 +56,7 @@ beforeEach(function (): void {
 });
 
 /**
- * @param  class-string  $page
+ * @param  class-string<XotBaseListRecords>  $page
  */
 function renderQueries(string $page): int
 {
@@ -69,6 +70,7 @@ function renderQueries(string $page): int
 }
 
 test(':dataset: query costanti fra 1 e 4 record', function (string $page, \Closure $seed): void {
+    Assert::assertTrue(is_subclass_of($page, XotBaseListRecords::class), $page.' non e\' una pagina elenco');
     /** @var PlantFixture $plant */
     $plant = $this->plant;
     $seed($plant, 1);

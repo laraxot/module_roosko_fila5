@@ -26,6 +26,9 @@ use Modules\User\Models\User;
 use PHPUnit\Framework\Assert;
 
 use function Pest\Laravel\actingAs;
+use function Safe\file_get_contents;
+use function Safe\glob;
+use function Safe\preg_match_all;
 
 /*
  * Audit sicurezza A2, A3, M4: policy con DeniesUndeclaredFilamentAbilities, abilita' sulle azioni
@@ -58,8 +61,8 @@ test('il seeder e\' idempotente e crea tutti i permessi controllati dalle policy
     (new RooskoPermissionSeeder)->run();
 
     $source = '';
-    foreach (glob(__DIR__.'/../../app/Models/Policies/*.php') ?: [] as $file) {
-        $source .= (string) file_get_contents($file);
+    foreach (glob(__DIR__.'/../../app/Models/Policies/*.php') as $file) {
+        $source .= file_get_contents($file);
     }
     preg_match_all("/hasPermissionTo\\('([a-z_]+\\.[A-Za-z]+)'\\)/", $source, $matches);
 
