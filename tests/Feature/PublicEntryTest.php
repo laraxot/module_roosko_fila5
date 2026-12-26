@@ -16,6 +16,19 @@ test('la home di ogni lingua porta ai login dei pannelli, non al tema pubblico',
         ->assertDontSee('Prediction market');
 });
 
+test('le due scelte della home e i login dei pannelli usano lo stesso nome d\'area', function (): void {
+    app()->setLocale('it');
+    $staff = __('roosko::module.panels.admin');
+    $customer = __('roosko::module.panels.customer');
+
+    expect($staff)->toBe('Personale dell\'impianto')
+        ->and($customer)->toBe('Area clienti');
+
+    get('/it')->assertOk()->assertSeeText($staff)->assertSeeText($customer);
+    get(route('filament.roosko::admin.auth.login'))->assertOk()->assertSeeText($staff);
+    get(route('filament.roosko::customer.auth.login'))->assertOk()->assertSeeText($customer)->assertDontSeeText($staff);
+});
+
 test('login e registrazione del tema portano al pannello: nessuna registrazione libera', function (): void {
     get('/it/auth/login')->assertRedirect(route('filament.roosko::admin.auth.login'));
     get('/it/auth/register')->assertRedirect(route('roosko.public.home', ['lang' => 'it']));

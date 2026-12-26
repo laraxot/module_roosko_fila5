@@ -19,7 +19,9 @@
         p { margin: 0 0 28px; color: var(--muted); line-height: 1.5; }
         a.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line);
                  border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
-        a.card:hover, a.card:focus-visible { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgb(15 118 110 / 15%); }
+        a.card:hover { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(15 118 110 / 15%); }
+        /* Anello di focus pieno (3:1 sul fondo, WCAG 2.4.7/2.4.13): l'alone al 15% del passaggio del mouse non si vedeva. */
+        a.card:focus-visible { border-color: var(--brand); outline: 3px solid var(--brand); outline-offset: 2px; }
         a.card strong { display: block; font-size: 1.05rem; color: var(--brand); margin-bottom: 4px; }
         a.card span { color: var(--muted); font-size: .95rem; }
         footer { margin-top: 28px; font-size: .85rem; color: var(--muted); }
@@ -31,11 +33,11 @@
     <h1>{{ __('roosko::public_home.heading') }}</h1>
     <p>{{ __('roosko::public_home.intro') }}</p>
     <a class="card" href="{{ $plantUrl }}">
-        <strong>{{ __('roosko::public_home.plant.title') }}</strong>
+        <strong>{{ __('roosko::module.panels.admin') }}</strong>
         <span>{{ __('roosko::public_home.plant.description') }}</span>
     </a>
     <a class="card" href="{{ $customerUrl }}">
-        <strong>{{ __('roosko::public_home.customer.title') }}</strong>
+        <strong>{{ __('roosko::module.panels.customer') }}</strong>
         <span>{{ __('roosko::public_home.customer.description') }}</span>
     </a>
     <footer>{{ __('roosko::public_home.footer') }}</footer>

@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 return [
-    'table' => ['heading' => 'Ultimi conferimenti'],
+    'table' => [
+        'empty_state' => ['heading' => 'Nessun conferimento', 'description' => 'I conferimenti dei tuoi cantieri compaiono qui quando l\'impianto li registra.'],
+        'heading' => 'Ultimi conferimenti',
+    ],
     'fields' => [
         'code' => ['label' => 'Codice'],
         'arrived_at' => ['label' => 'Arrivo'],
+        'fir_number' => ['label' => 'FIR'],
         'fir' => [
-            'number' => ['label' => 'FIR'],
             'producerSite' => ['name' => ['label' => 'Cantiere']],
         ],
         'accepted_kg' => ['label' => 'Accettati (kg)'],
