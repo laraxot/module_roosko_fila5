@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Modules\Roosko\Tests\TestCase;
 
-use function Pest\Laravel\followingRedirects;
 use function Pest\Laravel\get;
 
 uses(TestCase::class);
@@ -26,7 +25,7 @@ test('le pagine d\'errore sono quelle di Roosko', function (): void {
     // Un URL senza lingua passa prima da Cms RedirectUnlocalizedPathAction: la pagina "pigliatutto" del tema
     // ([container0]) combacia con qualsiasi percorso, quindi c'e' un 302 verso /{lingua}/... e il 404 arriva li'.
     // Conta la pagina finale: un 404 con la grafica e i testi di Roosko.
-    followingRedirects()
+    $this->followingRedirects()
         ->get('/pagina-che-non-esiste-'.bin2hex(random_bytes(3)))
         ->assertNotFound()
         ->assertSee(__('roosko::errors.404.title'))
