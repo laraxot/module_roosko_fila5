@@ -12,6 +12,6 @@ return [
     ],
     'actions' => [
         'view' => ['label' => 'Apri', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Apri il cantiere'],
-        'edit' => ['label' => 'Modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Modifica il cantiere'],
+        'edit' => ['label' => 'Modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Nome e indirizzo del cantiere'],
     ],
 ];

@@ -12,15 +12,18 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Modules\Geo\Filament\Resources\AddressResource\Schemas\AddressForm;
 use Modules\Roosko\Actions\GetCustomerOperatorIdsAction;
-use Modules\Roosko\Actions\IsSiteRegistrationLockedAction;
+use Modules\Roosko\Actions\NormalizeRentriSiteNumberAction;
+use Modules\Roosko\Enums\SiteChangeFieldEnum;
 use Modules\Waste\Models\Operator;
-use Modules\Waste\Models\OperatorSite;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 /**
  * Cantiere del cliente: nome, numero di iscrizione RENTRI dell'unita' locale, attivo, indirizzo
- * (Address di Geo tramite HasAddress, come il form di Waste). Il numero RENTRI e' un dato
- * regolatorio: modificabile solo finche' nessun FIR indica il cantiere.
+ * (Address di Geo tramite HasAddress, come il form di Waste).
+ *
+ * Numero RENTRI e stato attivo si scelgono solo alla creazione. Dopo, il cliente li propone con
+ * «Proponi modifica» e li cambia l'impianto approvando (decisione base#16, story 08): nel form di
+ * modifica non ci sono e EditCustomerSite li scarta comunque lato server.
  *
  * Il soggetto si sceglie solo in creazione e solo se il cliente ne ha piu' d'uno, fra i suoi;
  * con un solo soggetto il campo non c'e' e lo assegna il server (CreateCustomerSite).
@@ -42,10 +45,12 @@ class CustomerSiteForm extends XotBaseResourceForm
                 ->required(),
             'name' => TextInput::make('name')->required()->maxLength(255),
             'rentri_site_number' => TextInput::make('rentri_site_number')
-                ->maxLength(255)
-                ->disabled(static fn (?OperatorSite $record): bool => self::registrationLocked($record))
-                ->dehydrated(static fn (?OperatorSite $record): bool => ! self::registrationLocked($record)),
-            'is_active' => Toggle::make('is_active')->default(true),
+                ->maxLength(NormalizeRentriSiteNumberAction::MAX_LENGTH)
+                ->visibleOn('create')
+                ->regex(NormalizeRentriSiteNumberAction::INPUT_PATTERN)
+                ->validationMessages(['regex' => self::invalidRentriMessage()])
+                ->dehydrateStateUsing(static fn (?string $state): ?string => app(NormalizeRentriSiteNumberAction::class)->execute($state)),
+            'is_active' => Toggle::make('is_active')->default(true)->visibleOn('create'),
             'address' => Section::make('address')
                 ->relationship('address')
                 ->mutateRelationshipDataBeforeCreateUsing(static fn (array $data): array => [...$data, 'is_primary' => true])
@@ -55,13 +60,21 @@ class CustomerSiteForm extends XotBaseResourceForm
         ];
     }
 
-    /**
-     * Numero RENTRI in sola lettura quando un FIR indica gia' il cantiere (IsSiteRegistrationLockedAction);
-     * EditCustomerSite lo ricontrolla lato server.
-     */
-    public static function registrationLocked(?OperatorSite $record): bool
+    private static function invalidRentriMessage(): string
     {
-        return $record instanceof OperatorSite && app(IsSiteRegistrationLockedAction::class)->execute($record);
+        $message = __('roosko::propose_site_change_header.invalid_rentri_number');
+
+        return \is_string($message) ? $message : 'invalid_rentri_number';
+    }
+
+    /**
+     * Campi che dopo la creazione si cambiano solo con una proposta approvata dall'impianto.
+     *
+     * @return list<string>
+     */
+    public static function approvalOnlyFields(): array
+    {
+        return array_map(static fn (SiteChangeFieldEnum $field): string => $field->value, SiteChangeFieldEnum::cases());
     }
 
     /**

@@ -164,3 +164,29 @@ Stati dell'uscita: **Bozza** → **In carico** → **Pronta** → **Spedita** �
   e si puo' stoccare o caricare altrove.
 - **Annulla uscita** annulla un'uscita non ancora spedita e libera tutte le unita' caricate. Un'uscita
   gia' spedita non si annulla: ha generato FIR e scarico di registro.
+
+## Modifiche dei cantieri proposte dai clienti
+
+I clienti non cambiano piu' da soli numero di iscrizione RENTRI e stato dei loro cantieri: lo
+propongono dall'area clienti e decide l'accettazione (permesso `site_change_request.decide`, anche
+il responsabile tecnico).
+
+- Una proposta nuova arriva nella **campanella** e nella striscia **Da fare** della dashboard
+  (**Modifiche dei cantieri**), che apre l'elenco gia' filtrato sulle proposte in attesa. Il menu
+  **Clienti → Modifiche dei cantieri** mostra lo stesso numero.
+- La pagina della proposta mostra cantiere, cliente, chi l'ha fatta e la sua nota; per ogni dato
+  il valore **alla proposta**, quello **proposto** e quello **attuale**. Se il valore attuale e'
+  cambiato dopo la proposta (scritto «cambiato dopo la proposta») non si puo' approvare: va
+  respinta e il cliente la rifa'. Sotto c'e' lo storico delle proposte del cantiere.
+- **Approva e applica**: il cantiere prende subito il valore proposto e il cliente riceve l'esito.
+  Se il cantiere e' gia' indicato su un FIR, il messaggio di conferma lo ricorda: i formulari gia'
+  emessi restano col numero precedente.
+- **Respingi**: il motivo e' obbligatorio e il cliente lo legge.
+
+![Una proposta respinta: dati, motivo e storico del cantiere.](img/28-impianto-proposta-cantiere.png)
+
+*Una proposta respinta: dati, motivo e storico del cantiere.*
+
+![Respingere una proposta: il motivo e' obbligatorio.](img/29-impianto-respingi-proposta.png)
+
+*Respingere una proposta: il motivo e' obbligatorio.*

@@ -39,6 +39,7 @@ class RooskoPermissionSeeder extends Seeder
         'shipment' => ['viewAny', 'view', 'create', 'update', 'delete', 'load', 'dispatch', 'cancel'],
         'shipment_item' => ['viewAny', 'view', 'delete'],
         'area_waste_rule' => ['viewAny', 'view', 'create', 'update', 'delete'],
+        'site_change_request' => ['viewAny', 'view', 'decide'],
     ];
 
     /** Pannelli usati da ciascun ruolo operativo (ruolo = id del pannello). */
@@ -70,7 +71,9 @@ class RooskoPermissionSeeder extends Seeder
     /**
      * Ufficio accettazione e pesatura: arrivo, tara, accettazione/respingimento, FIR e soggetti,
      * lettura della bilancia e annullo delle pesate, uscite (creazione, carico, spedizione,
- * annullamento), rettifica del peso delle unita'.
+     * annullamento), rettifica del peso delle unita'. Decide le proposte dei clienti sui cantieri
+     * (numero RENTRI, stato attivo: story 08): e' l'ufficio che gia' gestisce soggetti e unita'
+     * locali (`operator_site.update`).
      */
     private const array ACCEPTANCE_PERMISSIONS = [
         'delivery' => ['viewAny', 'view', 'create', 'update', 'weigh', 'accept', 'reject'],
@@ -90,6 +93,7 @@ class RooskoPermissionSeeder extends Seeder
         'location' => ['viewAny', 'view'],
         'label_print' => ['viewAny', 'view', 'create'],
         'rentri_transmission' => ['viewAny', 'view'],
+        'site_change_request' => ['viewAny', 'view', 'decide'],
     ];
 
     /**

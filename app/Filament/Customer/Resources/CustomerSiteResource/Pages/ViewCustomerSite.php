@@ -7,6 +7,7 @@ namespace Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource\Pages;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
+use Modules\Roosko\Filament\Actions\ProposeSiteChangeHeaderAction;
 use Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource;
 use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
 
@@ -23,6 +24,7 @@ class ViewCustomerSite extends XotBaseViewRecord
         return [
             ...parent::getHeaderActions(),
             'edit' => EditAction::make(),
+            'propose_change' => ProposeSiteChangeHeaderAction::make(),
         ];
     }
 }

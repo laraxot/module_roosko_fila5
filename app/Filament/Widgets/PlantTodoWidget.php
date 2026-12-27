@@ -15,7 +15,9 @@ use Modules\Roosko\Actions\GetPlantTodoCountsAction;
 use Modules\Roosko\Datas\PlantTodoCountsData;
 use Modules\Roosko\Filament\Pages\TreatmentPage;
 use Modules\Roosko\Filament\Resources\DeliveryResource;
+use Modules\Roosko\Filament\Resources\SiteChangeRequestResource;
 use Modules\Roosko\Models\Delivery;
+use Modules\Roosko\Models\SiteChangeRequest;
 use Modules\Roosko\Models\WasteLot;
 use Modules\Warehouse\Filament\Resources\StockUnitResource;
 use Modules\Warehouse\Models\StockUnit;
@@ -36,7 +38,7 @@ class PlantTodoWidget extends XotBaseStatsOverviewWidget
 {
     protected static ?int $sort = 1;
 
-    /** Due colonne sul telefono (sei voci in tre righe), tre dal desktop. */
+    /** Due colonne sul telefono, tre dal desktop (fino a sette voci: l'ultima riga puo' restare incompleta). */
     protected int|array|null $columns = ['default' => 2, '@xl' => 3, '!@lg' => 3];
 
     public static function canView(): bool
@@ -76,6 +78,10 @@ class PlantTodoWidget extends XotBaseStatsOverviewWidget
 
         if (TreatmentPage::canAccess() && Gate::allows('viewAny', ProcessingOrder::class)) {
             $stats[] = $this->stat('running_processing_orders', $counts->runningProcessingOrders, 'info', 'heroicon-o-cog-6-tooth', TreatmentPage::getUrl());
+        }
+
+        if (Gate::allows('viewAny', SiteChangeRequest::class)) {
+            $stats[] = $this->stat('pending_site_change_requests', $counts->pendingSiteChangeRequests, 'warning', 'heroicon-o-clipboard-document-check', SiteChangeRequestResource::getUrl('index', ['filters' => $filters['pending_site_change_requests']]));
         }
 
         if (Gate::allows('viewAny', WasteLot::class)) {

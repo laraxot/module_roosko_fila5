@@ -43,7 +43,9 @@ no) e **Conferiti (kg)** in totale.
 
 - **Nuovo cantiere**: nome, numero di iscrizione RENTRI, attivo, indirizzo. Se l'impresa ha piu'
   soggetti si sceglie a quale intestarlo; altrimenti lo intesta il sistema.
-- Un cantiere si puo' **modificare** ma non eliminare. Per chiuderlo si toglie la spunta **attivo**.
+- Un cantiere si puo' **modificare** (nome e indirizzo) ma non eliminare.
+- **Numero RENTRI e stato** (attivo o chiuso) si scelgono alla creazione. Dopo si cambiano solo
+  con una proposta che l'impianto approva: vedi sotto.
 
 I kg di un cantiere contano i conferimenti accettati il cui FIR indica quel cantiere come luogo
 di produzione e la vostra impresa come produttore.
@@ -75,10 +77,49 @@ I FIR in cui la vostra impresa e' il produttore, in sola lettura: numero, digita
 soggetti (produttore, cantiere, trasportatore, destinatario), rifiuto (codice EER e descrizione,
 operazione, quantita' e se il peso era stimato), trasporto e accettazione.
 
+### Proporre una modifica al numero RENTRI o allo stato
+
+Il numero di iscrizione RENTRI dell'unita' locale e lo stato del cantiere hanno valore legale per
+l'impianto: finiscono nei formulari e nel registro. Per questo non si cambiano direttamente:
+
+1. Aprire il cantiere e premere **Proponi modifica**. Il modulo parte dai valori attuali (ripetuti
+   sotto ogni campo).
+2. Scrivere il nuovo numero (inizia con **OP**, poi lettere e cifre) oppure spegnere **Cantiere
+   attivo**; se serve, una **nota per l'impianto**. Premere **Invia la proposta**.
+3. L'impianto approva o respinge. L'esito arriva nella **campanella** in alto; se approvata, il
+   cantiere mostra subito il nuovo valore.
+
+![Il modulo «Proponi modifica», con i valori attuali sotto i campi.](img/24-cliente-proponi-modifica.png)
+
+*Il modulo «Proponi modifica», con i valori attuali sotto i campi.*
+
+Un numero scritto male viene segnalato subito sotto il campo. Finche' c'e' una proposta in attesa
+il bottone resta spento: si aspetta l'esito oppure la si ritira.
+
+![Il cantiere con lo storico delle proposte: esito e motivo dell'impianto.](img/25-cliente-cantiere-storico.png)
+
+*Il cantiere con lo storico delle proposte: esito e motivo dell'impianto.*
+
+### Modifiche proposte
+
+L'elenco di tutte le vostre proposte, dalla piu' recente: cantiere, cosa cambia, stato
+(**In attesa**, **Approvata**, **Respinta**, **Ritirata**) e motivo dell'impianto se respinta. Una
+proposta ancora in attesa si **ritira** dall'elenco; solo chi l'ha fatta puo' ritirarla.
+
+![Le modifiche proposte, con stato ed esito.](img/26-cliente-modifiche-proposte.png)
+
+*Le modifiche proposte, con stato ed esito.*
+
+![L'esito nella campanella, con il link al cantiere.](img/27-cliente-esito-campanella.png)
+
+*L'esito nella campanella, con il link al cantiere.*
+
 ## Domande frequenti
 
 - **Un conferimento non compare nel totale del cantiere.** Probabilmente il FIR non indica il
   cantiere come luogo di produzione: il conferimento si vede comunque in **Conferimenti**.
   Segnalatelo all'impianto per correggere il dato.
+- **La mia proposta e' stata respinta.** Il motivo e' nella campanella, sul cantiere e in
+  **Modifiche proposte**: correggete il dato e fate una nuova proposta.
 - **Vedo un'impresa in meno.** Il soggetto non e' collegato al vostro cliente: va chiesto
   all'impianto.

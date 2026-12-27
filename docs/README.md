@@ -146,6 +146,7 @@ Story: [area-cliente-cantieri](stories/01.area-cliente-cantieri.story.md).
 | Cantieri (`/sites`) | `CustomerSiteResource` | `Waste\OperatorSite` (`is_plant = false`) | elenco, crea, modifica, dettaglio; colonne nome, n. iscrizione RENTRI, attivo, kg conferiti |
 | Conferimenti (`/deliveries`) | `CustomerDeliveryResource` | `Delivery` | elenco e dettaglio: codice, arrivo, FIR, cantiere, EER, kg accettati, stato |
 | Formulari (`/firs`) | `CustomerFirResource` | `Waste\Fir` | elenco e dettaglio: numero, data, cantiere, EER, quantità, stato |
+| Modifiche proposte (`/site-change-requests`) | `CustomerSiteChangeRequestResource` | `SiteChangeRequest` | elenco delle proposte su numero RENTRI e stato dei cantieri, con esito e motivo; ritiro delle proprie in attesa |
 
 **Cosa vede il cliente.** Il legame record → cliente è indiretto e passa sempre dai suoi soggetti
 Waste (`operators.tenant_id`, unica fonte): `GetCustomerOperatorIdsAction::execute(?Model $tenant): list<int>`.
@@ -164,9 +165,26 @@ produzione **e** il suo soggetto titolare come produttore; con i moduli sullo st
 query aggregata (join), altrimenti query per connessione. La tabella cantieri la chiama una volta per
 richiesta. Gli id dei soggetti del cliente (`GetCustomerOperatorIdsAction`) sono memoizzati per richiesta.
 
-Il **numero di iscrizione RENTRI** del cantiere è modificabile dal cliente solo finché nessun FIR indica
-il cantiere (`IsSiteRegistrationLockedAction`): poi il campo è in sola lettura e `EditCustomerSite` lo
-scarta anche se arriva nei dati; la variazione si chiede all'impianto.
+**Numero RENTRI e stato del cantiere: modifica con approvazione** (decisione base#16, story
+[08](stories/08.area-clienti-modifiche-con-approvazione.story.md)). Sono dati con valore legale per
+l'impianto (il numero finisce nei payload RENTRI di FIR e registro): il cliente li sceglie solo alla
+creazione del cantiere; dopo li **propone** con «Proponi modifica» sulla pagina del cantiere e cambiano
+solo quando l'impianto approva. `EditCustomerSite` li scarta sempre lato server.
+
+| Passo | Action | Chi | Effetto |
+| --- | --- | --- | --- |
+| proposta | `RequestSiteChangeAction` | utente `roosko::customer` membro del cliente del cantiere | `SiteChangeRequest` `pending` con valori proposti e fotografia dei valori attuali; una sola proposta in attesa per cantiere (cantiere bloccato in scrittura); notifica a chi ha `site_change_request.decide` |
+| approvazione | `ApproveSiteChangeRequestAction` | `site_change_request.decide` | in transazione (`RunInPlantTransactionAction`), proposta e cantiere bloccati: rifiuta se la proposta non è più in attesa, se il cantiere è eliminato, se un valore attuale non è più quello fotografato (proposta superata) o se il numero non ha forma valida; altrimenti aggiorna il cantiere, registra chi e quando, avvisa il cliente |
+| respingimento | `RejectSiteChangeRequestAction` | `site_change_request.decide` | motivo obbligatorio, cantiere invariato, cliente avvisato |
+| ritiro | `CancelSiteChangeRequestAction` | solo chi ha proposto, finché è in attesa | stato `cancelled` |
+
+Stati (`SiteChangeRequestStatusEnum`, `canTransitionTo`): `pending` → `approved` | `rejected` |
+`cancelled`; gli stati finali non si riaprono. Forma del numero (`NormalizeRentriSiteNumberAction`):
+`OP` + lettere/cifre, segmenti separati da trattino, max 64, salvato in maiuscolo. Lato impianto:
+resource **Clienti → Modifiche dei cantieri** (`SiteChangeRequestResource`, badge = proposte in attesa),
+pagina della proposta con valore alla proposta / proposto / attuale (segnato se cambiato dopo) e storico
+del cantiere; voce «Modifiche dei cantieri» nella striscia «Da fare» della dashboard. Le notifiche vanno
+nella campanella (`xra.disable_database_notifications=false`).
 
 **Come dare accesso a un cliente.**
 
@@ -268,6 +286,7 @@ replica, collegamenti negati se non dichiarati).
 | `register_entry` | — | viewAny, view | viewAny, view, rectify |
 | `rentri_credential` | — | — | viewAny, view |
 | `rentri_transmission` | — | viewAny, view | viewAny, view, retry, sign |
+| `site_change_request` | — | viewAny, view, decide | viewAny, view, decide |
 | `scale` | — | viewAny, view, readScale | viewAny, view, readScale |
 | `shipment` | viewAny, view, load | viewAny, view, create, update, load, dispatch, cancel | viewAny, view, load, create, update, dispatch, cancel, delete |
 | `shipment_item` | viewAny, view | viewAny, view, delete | viewAny, view, delete |

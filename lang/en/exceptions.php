@@ -38,4 +38,14 @@ return [
         'operation_required' => 'Shipment :shipment with a FIR requires the destination operation',
         'document_number_required' => 'Shipment :shipment requires the document number (delivery note or declaration of conformity)',
     ],
+    'site_change' => [
+        'not_own_site' => 'You can only propose changes on your company\'s sites',
+        'nothing_changed' => 'Nothing differs from the site\'s current data',
+        'pending_exists' => 'A request for site :site is already pending: wait for the outcome or withdraw it',
+        'invalid_rentri_number' => '«:value» is not a valid RENTRI registration number: it starts with OP, followed by letters and digits (parts may be separated by a hyphen)',
+        'outdated' => 'The site\'s :field changed after the request (it was «:expected», now «:current»): reject the request and ask the customer to send it again',
+        'site_gone' => 'The site of the request has been deleted',
+        'reason_required' => 'Write the rejection reason: the customer reads it',
+        'not_requester' => 'Only whoever made the request can withdraw it',
+    ],
 ];

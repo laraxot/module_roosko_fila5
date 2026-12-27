@@ -38,4 +38,14 @@ return [
         'operation_required' => 'Per l\'uscita :shipment con FIR serve l\'operazione a destino',
         'document_number_required' => 'Per l\'uscita :shipment serve il numero del documento (DDT o dichiarazione di conformità)',
     ],
+    'site_change' => [
+        'not_own_site' => 'Puoi proporre modifiche solo sui cantieri della tua impresa',
+        'nothing_changed' => 'Nessun dato cambia rispetto a quelli attuali del cantiere',
+        'pending_exists' => 'C\'è già una proposta in attesa per il cantiere :site: aspetta l\'esito o ritirala',
+        'invalid_rentri_number' => '«:value» non è un numero di iscrizione RENTRI valido: inizia con OP, seguito da lettere e cifre (eventuali parti separate da trattino)',
+        'outdated' => ':field del cantiere è cambiato dopo la proposta (era «:expected», ora «:current»): respingi la proposta e chiedi al cliente di rifarla',
+        'site_gone' => 'Il cantiere della proposta è stato eliminato',
+        'reason_required' => 'Scrivi il motivo del respingimento: il cliente lo legge',
+        'not_requester' => 'Solo chi ha fatto la proposta può ritirarla',
+    ],
 ];

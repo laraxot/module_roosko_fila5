@@ -21,7 +21,8 @@ return [
     'actions' => [
         'create' => ['label' => 'Nuovo cantiere', 'icon' => 'heroicon-o-plus', 'tooltip' => 'Aggiungi un cantiere'],
         'view' => ['label' => 'Apri', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Apri il cantiere'],
-        'edit' => ['label' => 'Modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Modifica il cantiere'],
+        'edit' => ['label' => 'Modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Nome e indirizzo del cantiere'],
+        'propose_change' => ['label' => 'Proponi modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Numero RENTRI o stato: li cambia l\'impianto dopo averli approvati'],
         'back' => ['label' => 'Indietro', 'icon' => 'heroicon-o-arrow-left', 'tooltip' => 'Torna all\'elenco'],
     ],
     'errors' => [

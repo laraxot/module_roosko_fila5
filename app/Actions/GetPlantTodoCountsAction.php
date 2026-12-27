@@ -13,7 +13,9 @@ use Modules\Roosko\Datas\CapacityUsageRowData;
 use Modules\Roosko\Datas\PlantTodoCountsData;
 use Modules\Roosko\Enums\CapacityUsageStateEnum;
 use Modules\Roosko\Enums\DeliveryStatusEnum;
+use Modules\Roosko\Enums\SiteChangeRequestStatusEnum;
 use Modules\Roosko\Models\Delivery;
+use Modules\Roosko\Models\SiteChangeRequest;
 use Modules\Warehouse\Enums\AreaTypeEnum;
 use Modules\Warehouse\Models\StockUnit;
 use Modules\Waste\Enums\FirStatusEnum;
@@ -46,6 +48,7 @@ class GetPlantTodoCountsAction
             draftFirs: Fir::query()->where('status', FirStatusEnum::DRAFT->value)->count(),
             failedRentriTransmissions: RentriTransmission::query()->where('status', TransmissionStatusEnum::FAILED->value)->count(),
             runningProcessingOrders: ProcessingOrder::query()->where('status', ProcessingOrderStatusEnum::IN_PROGRESS->value)->count(),
+            pendingSiteChangeRequests: SiteChangeRequest::query()->where('status', SiteChangeRequestStatusEnum::PENDING->value)->count(),
             capacityCodesOverWarning: $capacity->filter(static fn (CapacityUsageRowData $row): bool => $row->state->needsAttention())->count(),
             capacityCodesCritical: $capacity->filter(static fn (CapacityUsageRowData $row): bool => \in_array($row->state, [CapacityUsageStateEnum::CRITICAL, CapacityUsageStateEnum::FULL], true))->count(),
         );
@@ -69,6 +72,7 @@ class GetPlantTodoCountsAction
      *     quarantined_units: array{area_type: array{values: list<string>}, in_stock: array{isActive: bool}},
      *     draft_firs: array{status: array{values: list<string>}},
      *     failed_rentri_transmissions: array{status: array{value: string}},
+     *     pending_site_change_requests: array{status: array{values: list<string>}},
      * }
      */
     public static function listFilters(): array
@@ -78,6 +82,7 @@ class GetPlantTodoCountsAction
             'quarantined_units' => ['area_type' => ['values' => [AreaTypeEnum::QUARANTINE->value]], 'in_stock' => ['isActive' => true]],
             'draft_firs' => ['status' => ['values' => [FirStatusEnum::DRAFT->value]]],
             'failed_rentri_transmissions' => ['status' => ['value' => TransmissionStatusEnum::FAILED->value]],
+            'pending_site_change_requests' => ['status' => ['values' => [SiteChangeRequestStatusEnum::PENDING->value]]],
         ];
     }
 

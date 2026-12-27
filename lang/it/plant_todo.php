@@ -30,6 +30,11 @@ return [
             'pending' => 'Da chiudere a fine trattamento',
             'none' => 'Nessuna lavorazione aperta',
         ],
+        'pending_site_change_requests' => [
+            'label' => 'Modifiche dei cantieri',
+            'pending' => 'Proposte dei clienti da approvare o respingere',
+            'none' => 'Nessuna proposta in attesa',
+        ],
         'capacity_codes' => [
             'label' => 'Codici EER oltre soglia',
             'pending' => 'Programmare uscite o lavorazioni',

@@ -30,6 +30,11 @@ return [
             'pending' => 'To close when treatment ends',
             'none' => 'No open processing',
         ],
+        'pending_site_change_requests' => [
+            'label' => 'Site changes',
+            'pending' => 'Customer requests to approve or reject',
+            'none' => 'No pending requests',
+        ],
         'capacity_codes' => [
             'label' => 'EWC codes above threshold',
             'pending' => 'Plan shipments or processing',

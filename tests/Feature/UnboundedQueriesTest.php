@@ -18,7 +18,6 @@ use Modules\Roosko\Actions\StoreLotAction;
 use Modules\Roosko\Filament\Actions\ReceiveDeliveryHeaderAction;
 use Modules\Roosko\Filament\Customer\Resources\CustomerDeliveryResource;
 use Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource\Pages\EditCustomerSite;
-use Modules\Roosko\Filament\Customer\Resources\CustomerSiteResource\Schemas\CustomerSiteForm;
 use Modules\Roosko\Models\WasteLot;
 use Modules\Roosko\Tests\Support\PlantFixture;
 use Modules\Roosko\Tests\TestCase;
@@ -161,19 +160,18 @@ describe('pannello cliente', function (): void {
         Assert::assertEqualsWithDelta(0.0, $kg[$other->id], 0.001);
     });
 
-    test('numero RENTRI del cantiere: libero senza FIR, bloccato dopo il primo FIR (anche lato server)', function (): void {
+    test('numero RENTRI e stato del cantiere: mai salvati dalla modifica del cliente (anche lato server), FIR rilevati per l\'avviso', function (): void {
         /** @var PlantFixture $plant */
         $plant = $this->plant;
-        $this->site->forceFill(['rentri_site_number' => 'UL-1'])->save();
+        $this->site->forceFill(['rentri_site_number' => 'OP1'])->save();
         Assert::assertFalse(app(IsSiteRegistrationLockedAction::class)->execute($this->site));
-        Assert::assertFalse(CustomerSiteForm::registrationLocked(null));
 
         $plant->fir($plant->plastics, producerSite: $this->site);
-        Assert::assertTrue(CustomerSiteForm::registrationLocked($this->site));
+        Assert::assertTrue(app(IsSiteRegistrationLockedAction::class)->execute($this->site));
 
         $page = new EditCustomerSite;
         $page->record = $this->site;
-        $data = (new \ReflectionMethod($page, 'mutateFormDataBeforeSave'))->invoke($page, ['name' => 'Nuovo nome', 'rentri_site_number' => 'UL-FALSO']);
+        $data = (new \ReflectionMethod($page, 'mutateFormDataBeforeSave'))->invoke($page, ['name' => 'Nuovo nome', 'rentri_site_number' => 'OPFALSO', 'is_active' => false]);
 
         Assert::assertSame(['name' => 'Nuovo nome'], $data);
     });

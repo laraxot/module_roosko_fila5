@@ -22,6 +22,8 @@ class PlantTodoCountsData extends Data
         public readonly int $failedRentriTransmissions,
         /** Lavorazioni avviate e non ancora chiuse. */
         public readonly int $runningProcessingOrders,
+        /** Proposte dei clienti sui cantieri (numero RENTRI, stato) in attesa di decisione. */
+        public readonly int $pendingSiteChangeRequests,
         /** Codici EER oltre la soglia di attenzione del limite autorizzato. */
         public readonly int $capacityCodesOverWarning,
         /** Di questi, quanti oltre la soglia di quasi pieno (o pieni). */

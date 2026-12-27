@@ -21,7 +21,8 @@ return [
     'actions' => [
         'create' => ['label' => 'New site', 'icon' => 'heroicon-o-plus', 'tooltip' => 'Add a site'],
         'view' => ['label' => 'Open', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Open the site'],
-        'edit' => ['label' => 'Edit', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Edit the site'],
+        'edit' => ['label' => 'Edit', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Site name and address'],
+        'propose_change' => ['label' => 'Propose change', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'RENTRI number or status: the plant changes them once it approves'],
         'back' => ['label' => 'Back', 'icon' => 'heroicon-o-arrow-left', 'tooltip' => 'Back to the list'],
     ],
     'errors' => [
