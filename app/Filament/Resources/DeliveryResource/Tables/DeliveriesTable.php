@@ -46,6 +46,16 @@ class DeliveriesTable extends XotBaseResourceTable
     }
 
     /**
+     * Sul telefono: codice, stato e kg accettati; FIR, data e analisi nel dettaglio.
+     *
+     * @return list<string>
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return ['code', 'status', 'accepted_kg'];
+    }
+
+    /**
      * @return array<string, BaseFilter>
      */
     public function getTableFilters(): array

@@ -48,6 +48,16 @@ class WasteLotsTable extends XotBaseResourceTable
     }
 
     /**
+     * Sul telefono: unita', classificazione e peso netto; EER, destinazione e stato dell'unita' nel dettaglio.
+     *
+     * @return list<string>
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return ['unit_code', 'classification', 'net_weight_kg'];
+    }
+
+    /**
      * @return array<string, BaseFilter>
      */
     public function getTableFilters(): array

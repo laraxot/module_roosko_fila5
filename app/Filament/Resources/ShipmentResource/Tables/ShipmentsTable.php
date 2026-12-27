@@ -47,6 +47,16 @@ class ShipmentsTable extends XotBaseResourceTable
     }
 
     /**
+     * Sul telefono: codice, stato e kg caricati; destinatario e documento nel dettaglio.
+     *
+     * @return list<string>
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return ['code', 'status', 'total_kg'];
+    }
+
+    /**
      * @return array<string, BaseFilter>
      */
     public function getTableFilters(): array
