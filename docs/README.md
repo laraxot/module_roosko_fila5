@@ -332,4 +332,6 @@ aggiuntivo). npm: `qr-scanner`, `vite`, `laravel-vite-plugin`.
 
 Manuale d'uso per ruolo: [manuale/README.md](manuale/README.md).
 
+Installazione, rilasci, backup e ripristino in produzione: [operations/README.md](operations/README.md).
+
 Stato del progetto, rilievi con evidenze, backlog P0–P3 e roadmap: [audit/README.md](audit/README.md).

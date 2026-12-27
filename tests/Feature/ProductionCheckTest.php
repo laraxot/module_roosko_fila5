@@ -59,3 +59,21 @@ test('APP_DEBUG acceso e\' bloccante solo in produzione', function (): void {
         app()->detectEnvironment(static fn (): string => 'testing');
     }
 });
+
+test('il tenant di ripiego localhost e\' bloccante solo in produzione', function (): void {
+    config(['app.url' => 'https://dominio-senza-configurazione.invalid']);
+    Assert::assertSame('warn', productionCheckStatuses()['tenant']);
+
+    app()->detectEnvironment(static fn (): string => 'production');
+    try {
+        Assert::assertSame('fail', productionCheckStatuses()['tenant']);
+    } finally {
+        app()->detectEnvironment(static fn (): string => 'testing');
+    }
+});
+
+test('il tenant di Roosko risolto da APP_URL passa il controllo', function (): void {
+    config(['app.url' => 'https://roosko.local']);
+
+    Assert::assertSame('ok', productionCheckStatuses()['tenant']);
+});

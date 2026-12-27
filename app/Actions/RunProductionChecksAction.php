@@ -10,6 +10,7 @@ use Modules\Geo\Models\Region;
 use Modules\Rentri\Actions\Concerns\ConfiguresRentriJob;
 use Modules\Rentri\Models\RentriCredential;
 use Modules\Roosko\Datas\ProductionCheckData;
+use Modules\Tenant\Actions\GetTenantNameAction;
 use Modules\Waste\Models\OperatorSite;
 use Modules\Waste\Models\PlantAuthorization;
 use Modules\Xot\Datas\XotData;
@@ -39,6 +40,15 @@ class RunProductionChecksAction
         $checks[] = $this->check('app.key', \is_string(config('app.key')) && config('app.key') !== '' ? 'ok' : 'fail', 'APP_KEY impostata');
         $url = config('app.url');
         $checks[] = $this->check('app.url', \is_string($url) && str_starts_with($url, 'https://') ? 'ok' : ($production ? 'fail' : 'warn'), 'APP_URL in https (QR delle etichette e link nelle mail): '.(\is_string($url) ? $url : '-'));
+
+        // Il tenant si ricava dall'host di APP_URL (config/<dominio rovesciato>): se manca la cartella si ricade su
+        // config/localhost, che non e' la configurazione di Roosko (fuso orario, notifiche, SPA dei pannelli).
+        $tenant = app(GetTenantNameAction::class)->execute();
+        $checks[] = $this->check(
+            'tenant',
+            $tenant === 'localhost' ? ($production ? 'fail' : 'warn') : 'ok',
+            'configurazione del tenant: config/'.$tenant.($tenant === 'localhost' ? ' (ripiego: deploy.sh collega config/<dominio rovesciato> a local/roosko)' : ''),
+        );
 
         $checks = [...$checks, ...$this->queueChecks()];
 
