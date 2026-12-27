@@ -3,7 +3,7 @@ title: "Audit UI/UX di Roosko: front office e back office"
 type: audit
 module: Roosko
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: "https://github.com/laraxot/base_roosko_fila5/issues/35"
 story: ../stories/06.ui-ux-filament-al-massimo.story.md
 qmd: "audit ui ux roosko filament 5 impeccable taste-skill ui-ux-pro-max dashboard filtri tabelle mobile marchio pannelli front office back office"
@@ -140,4 +140,38 @@ Il front office è sobrio e chiaro e ha bisogno solo di coerenza di marchio.
 5. **[P2] Formati numerici** legati alla lingua; funzioni di Filament 5 come impostazioni del `XotBasePanelProvider`, accese nei pannelli di Roosko.
 6. **[P3]** Pulizia delle viste Predict nel tema; decisione sul banner cookie.
 
-Dopo le correzioni si rifà lo stesso audit, con la stessa procedura e lo stesso utente di prova, per confrontare i punteggi.
+
+## Dopo le correzioni (riverifica del 27/12/2026)
+
+Stessa procedura del primo audit: stesso utente di prova, stesse 41 pagine, 1440 px e 390 px. In aggiunta, il database di demo ora contiene attività vera, creata con le Actions del dominio.
+
+| # | Dimensione | Back office prima → dopo | Front office prima → dopo | Cosa è cambiato |
+|---|---|---|---|---|
+| 1 | Accessibilità | 3 → 3 | 3 → 3 | niente rosso pieno sulle righe, reset grigio, anello di focus visibile sulle schede d'ingresso, bersaglio touch di 44 px nelle pagine d'errore; manca ancora un controllo completo con lettore di schermo |
+| 2 | Prestazioni | 3 → 3 | 4 → 4 | invariato |
+| 3 | Temi e token | 2 → 4 | 2 → 4 | un solo colore di marchio (petrolio del logo, contrasto AA sui pulsanti); banner cookie sullo stesso colore |
+| 4 | Responsive | 2 → 3 | 3 → 3 | filtri nel dropdown, la lista è subito visibile sul telefono; logo e nome del pannello nella barra in alto |
+| 5 | Coerenza | 2 → 3 | 3 → 4 | un solo vocabolario di azioni di riga; hub con le aree di lavoro in italiano; dashboard che parte da «Da fare»; il login dice in quale area si entra |
+| | **Totale** | **12 → 16/20** (buono) | **15 → 17/20** (buono) | nessun P1 aperto |
+
+Schermate:
+- [dashboard](img/ui-ux-dopo-dashboard-roosko.webp);
+- [hub](img/ui-ux-dopo-hub-pannelli.webp);
+- [azioni di riga](img/ui-ux-dopo-azioni-di-riga.webp);
+- [telefono senza filtri aperti](img/ui-ux-dopo-mobile-filtri.webp);
+- [formati numerici](img/ui-ux-dopo-mappa-formati-numerici.webp);
+- [ingresso con banner nel colore del marchio](img/ui-ux-dopo-ingresso-mobile.webp).
+
+### Cosa resta, in ordine
+
+- **[P2] Ricerca globale.** È pronta nella configurazione (`mod+k`) ma spenta, perché nessuna risorsa di dominio dichiara un titolo ricercabile (`$recordTitleAttribute`). Senza titolo il campo non troverebbe nulla. Da aggiungere su Conferimento, Lotto, Uscita, FIR e Unità.
+- **[P2] Azioni di dominio disegnate a modo loro.** Non sono più pulsanti rossi pieni, ma restano diverse tra loro:
+  - «Revoca» degli identificatori: icona rossa su ogni riga;
+  - Rentri «Interroga / Riprova / Firma»: link colorati;
+  - «Rettifica» del registro: link arancione;
+  - «Stampa etichetta»: icona.
+
+  Spostarle nel menu «Azioni» è una scelta di dominio.
+- **[P2] Liste sul telefono.** Le schede impilate sono lunghe: per le liste più usate dal piazzale conviene un layout a riga compatta (`Split`/`Stack` di Filament) con i 3 campi che servono davvero.
+- **[P3]** Le schermate dei manuali vanno rifatte con il nuovo marchio e senza la barra di debug.
+- **[P3]** Le decisioni aperte nella story 06 (banner cookie, pannello unico).
