@@ -44,6 +44,19 @@ class AdminPanelProvider extends XotBasePanelProvider
     }
 
     /**
+     * Con la SPA accesa (`xra.filament.spa` del tenant) la pagina operatore si apre sempre a pagina intera: il suo
+     * `<head>` porta il bundle dello scanner, che si registra su `alpine:init`, e il service worker, che aspetta
+     * `load`. Con `wire:navigate` nessuno dei due eventi arriva e la fotocamera non partirebbe.
+     *
+     * @return list<string>
+     */
+    #[Override]
+    protected function getSpaUrlExceptions(): array
+    {
+        return [OperatorScanPage::getUrl(panel: 'roosko::admin').'*'];
+    }
+
+    /**
      * Script della fotocamera e della scansione. Senza la build (`npm run build` nel modulo) la pagina
      * operatore andava in 500 per il manifest Vite mancante: ora si apre lo stesso, si scansiona col
      * palmare o a mano, e nel log resta l'avviso per chi installa.
