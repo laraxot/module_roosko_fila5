@@ -164,7 +164,7 @@ Schermate:
 
 ### Cosa resta, in ordine
 
-- **[P2] Ricerca globale.** È pronta nella configurazione (`mod+k`) ma spenta, perché nessuna risorsa di dominio dichiara un titolo ricercabile (`$recordTitleAttribute`). Senza titolo il campo non troverebbe nulla. Da aggiungere su Conferimento, Lotto, Uscita, FIR e Unità.
+- ~~**[P2] Ricerca globale.**~~ Fatto: accesa (`mod+k`) con titoli, attributi ricercabili e dettagli su 13 risorse dei 7 moduli di dominio; dal pannello aperto cerca anche negli altri pannelli di dominio che l'utente può aprire. Vedi [manuale, «Cercare un codice»](../manuale/README.md#cercare-un-codice) e [Xot, ricerca globale](../../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale).
 - **[P2] Azioni di dominio disegnate a modo loro.** Non sono più pulsanti rossi pieni, ma restano diverse tra loro:
   - «Revoca» degli identificatori: icona rossa su ogni riga;
   - Rentri «Interroga / Riprova / Firma»: link colorati;

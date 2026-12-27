@@ -15,12 +15,16 @@ return [
     'plural_label' => 'Lotti',
     'fields' => [
         'unit_code' => ['label' => 'Unità'],
+        'ewc_code' => ['label' => 'Codice EER'],
+        'delivery_code' => ['label' => 'Conferimento'],
         'unit_status' => ['label' => 'Stato unità'],
         'net_weight_kg' => ['label' => 'Peso netto (kg)'],
         'location' => ['label' => 'Posizione'],
         'classification' => ['label' => 'Classificazione'],
         'destination' => ['label' => 'Destino'],
     ],
+    // Ricerca globale: titolo di un lotto che non è (più) in un'unità.
+    'global_search' => ['title' => 'Lotto n. :id'],
     'actions' => [
         'view' => ['label' => 'Apri', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Apri il lotto'],
         'edit' => ['label' => 'Modifica', 'icon' => 'heroicon-o-pencil-square', 'tooltip' => 'Destino e riferimenti EoW'],

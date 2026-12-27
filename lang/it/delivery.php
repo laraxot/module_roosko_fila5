@@ -18,6 +18,7 @@ return [
         'status' => ['label' => 'Stato'],
         'arrived_at' => ['label' => 'Arrivo'],
         'fir_number' => ['label' => 'FIR'],
+        'producer' => ['label' => 'Produttore'],
         'ewc_code' => ['label' => 'Codice EER'],
         'accepted_kg' => ['label' => 'Accettati (kg)'],
         'rejected_kg' => ['label' => 'Respinti (kg)'],

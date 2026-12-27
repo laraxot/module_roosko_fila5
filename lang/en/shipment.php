@@ -16,6 +16,8 @@ return [
     'fields' => [
         'code' => ['label' => 'Code'],
         'status' => ['label' => 'Status'],
+        'recipient' => ['label' => 'Recipient'],
+        'document_number' => ['label' => 'Document'],
     ],
     'actions' => [
         'create_shipment' => ['label' => 'New shipment', 'icon' => 'heroicon-o-plus', 'tooltip' => 'Create a shipment to a recipient'],

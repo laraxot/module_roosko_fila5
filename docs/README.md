@@ -205,6 +205,8 @@ Build: `cd Modules/Roosko && npm ci && npm run build`. L'output (`public/manifes
 è versionato: il server di produzione non compila e non ha bisogno di Node. Dopo una modifica a
 `resources/js/` si ricompila e si committa anche il bundle.
 
+- **Ricerca globale (`mod+k`):** conferimenti e uscite per codice (uscite anche per numero del documento), lotti per codice del conferimento o lotto/dichiarazione End of Waste, chiamati col codice della loro unità. Dettagli: FIR, produttore, stato; EER, conferimento, classificazione; destinatario, documento, stato. Dal pannello Roosko la ricerca guarda anche negli altri pannelli di dominio che l'utente può aprire (`xra.filament.global_search_panels`, [Xot: ricerca globale](../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale)). Test: `tests/Feature/GlobalSearchTest.php`.
+
 ## Integrità e concorrenza
 
 - **Transazione d'impianto** (`RunInPlantTransactionAction`): le connessioni dei moduli si deduplicano

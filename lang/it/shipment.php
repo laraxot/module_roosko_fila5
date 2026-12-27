@@ -16,6 +16,8 @@ return [
     'fields' => [
         'code' => ['label' => 'Codice'],
         'status' => ['label' => 'Stato'],
+        'recipient' => ['label' => 'Destinatario'],
+        'document_number' => ['label' => 'Documento'],
     ],
     'actions' => [
         'create_shipment' => ['label' => 'Nuova uscita', 'icon' => 'heroicon-o-plus', 'tooltip' => 'Crea un\'uscita verso un destinatario'],

@@ -3,8 +3,8 @@ title: Roosko — manuale d'uso
 type: manual
 module: Roosko
 created: 2026-11-05
-updated: 2026-11-11
-qmd: "manuale d'uso roosko operatore piazzale accettazione conferimento uscita cliente cantieri amministratore"
+updated: 2026-12-27
+qmd: "manuale d'uso roosko operatore piazzale accettazione conferimento uscita cliente cantieri amministratore ricerca globale ctrl+k codice"
 ---
 
 # Roosko — manuale d'uso
@@ -67,6 +67,36 @@ cosa ci si fa e il pulsante «Apri». Le stesse aree sono nel menu a sinistra.
 
 Ogni utente vede solo i pannelli per cui ha un ruolo. Se una voce di menu o un pulsante non
 compare, non e' un errore dell'applicazione: manca il permesso, e va chiesto all'amministratore.
+
+## Cercare un codice
+
+In alto in ogni pannello c'e' il campo di ricerca. Si apre anche con **Ctrl+K** (sul Mac **⌘+K**).
+Basta scrivere un pezzo di codice: il risultato compare mentre si scrive.
+
+| Cosa si scrive | Cosa si trova |
+|---|---|
+| codice del conferimento (`CNF-…`) | il conferimento e i lotti nati da quel carico |
+| codice dell'unita' (`SU-…`) o valore del QR | l'unita' (stato, posizione, peso) e la sua etichetta |
+| numero del FIR o targa del mezzo | il formulario e le scritture di registro collegate |
+| ticket di pesata (`W-…`) o targa | la pesata |
+| codice dell'uscita o numero del documento | l'uscita |
+| ragione sociale, codice fiscale, partita IVA | il soggetto e le sue unita' locali |
+| codice della posizione (`IN-01A`) | la posizione e la sua area |
+| codice dell'ordine di lavorazione, ID della transazione RENTRI | l'ordine, la trasmissione |
+
+La ricerca guarda in tutte le aree di lavoro che l'utente puo' aprire, non solo in quella aperta:
+accanto al nome del gruppo c'e' l'area in cui porta il risultato («Conferimenti · Impianto»).
+Si clicca il risultato per aprirlo. Chi non ha il permesso su un'area non vede i suoi risultati.
+
+![Ricerca di un codice di conferimento dal pannello Rifiuti: il conferimento e i suoi lotti.](img/33-ricerca-globale.png)
+
+*Dal pannello Rifiuti si cerca `CNF-2026-000001`: compaiono il conferimento (con FIR, produttore e
+stato) e i lotti nati da quel carico, ognuno con il codice della sua unita'.*
+
+![La stessa ricerca sul telefono, per un codice di unita'.](img/33b-ricerca-globale-telefono.png)
+
+*Sul telefono il campo resta nella barra in alto; qui il codice di un'unita' trova l'unita' e la
+sua etichetta QR.*
 
 ## Il percorso di un rifiuto
 
