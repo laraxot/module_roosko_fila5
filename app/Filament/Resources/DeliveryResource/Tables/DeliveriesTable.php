@@ -41,7 +41,7 @@ class DeliveriesTable extends XotBaseResourceTable
             'status' => TextColumn::make('status')->badge()->sortable(),
             'accepted_kg' => TextColumn::make('accepted_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable(),
             'rejected_kg' => TextColumn::make('rejected_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->toggleable(isToggledHiddenByDefault: true),
-            'analysis_required' => IconColumn::make('analysis_required')->boolean(),
+            'analysis_required' => IconColumn::make('analysis_required')->boolean()->falseIcon('heroicon-o-minus')->falseColor('gray'),
         ];
     }
 
