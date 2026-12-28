@@ -76,6 +76,9 @@ repository base (`base_roosko_fila5`). Ogni passo è stato eseguito alla lettera
    > movimenti del registro, magazzino, unità, macchine, bilance, stampanti. In produzione finirebbero nel
    > registro di carico e scarico. In produzione `module:seed` senza `--force` si ferma da solo.
 
+   L'ordine conta: `RooskoPermissionSeeder` va dopo gli altri, perché toglie i permessi ai ruoli di pannello che
+   Weighing e Labeling assegnano. Se si rieseguono quelli, rieseguire anche questo.
+
    **Primo super-admin**:
 
    ```bash
