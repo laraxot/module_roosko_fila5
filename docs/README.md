@@ -254,6 +254,7 @@ policy di Roosko e tre ruoli operativi con i permessi dei moduli di dominio (nom
 letti dalle policy dei moduli). I ruoli danno le **abilità**; l'accesso a un pannello lo dà il ruolo
 col nome del pannello (`roosko::admin`, `waste::admin`, …, vedi `BaseUser::canAccessPanel`): a un
 utente si assegnano quindi il ruolo operativo **e** i ruoli dei pannelli che usa (colonna *Pannelli*).
+I ruoli dei pannelli non portano permessi: il seeder li svuota, quindi va eseguito dopo quelli di Weighing e Labeling.
 Tutte le policy di Roosko usano `DeniesUndeclaredFilamentAbilities` (eliminazione massiva, riordino,
 replica, collegamenti negati se non dichiarati).
 
@@ -273,12 +274,14 @@ replica, collegamenti negati se non dichiarati).
 | `fir` | — | viewAny, view, create, update | viewAny, view, create, update |
 | `identifier` | viewAny, view | — | viewAny, view |
 | `label_print` | viewAny, view, create | viewAny, view, create | viewAny, view, create |
+| `label_template` | — | — | viewAny, view, create, update, delete |
 | `lineage_link` | — | — | viewAny, view |
 | `location` | viewAny, view | viewAny, view | viewAny, view, update |
 | `machine` | viewAny, view | — | viewAny, view |
 | `operator` | — | viewAny, view, create, update | viewAny, view, create, update |
 | `operator_site` | — | viewAny, view, create, update | viewAny, view, create, update |
 | `plant_authorization` | — | — | viewAny, view, create, update, delete |
+| `printer` | — | — | viewAny, view, create, update, delete |
 | `processing_input` | — | — | viewAny, view |
 | `processing_order` | viewAny, view, registerOutput, complete | — | viewAny, view, registerOutput, complete, create, update, start, addInput, forceComplete, cancel |
 | `processing_output` | — | — | viewAny, view |
@@ -287,7 +290,7 @@ replica, collegamenti negati se non dichiarati).
 | `rentri_credential` | — | — | viewAny, view |
 | `rentri_transmission` | — | viewAny, view | viewAny, view, retry, sign |
 | `site_change_request` | — | viewAny, view, decide | viewAny, view, decide |
-| `scale` | — | viewAny, view, readScale | viewAny, view, readScale |
+| `scale` | — | viewAny, view, readScale | viewAny, view, readScale, create, update, delete |
 | `shipment` | viewAny, view, load | viewAny, view, create, update, load, dispatch, cancel | viewAny, view, load, create, update, dispatch, cancel, delete |
 | `shipment_item` | viewAny, view | viewAny, view, delete | viewAny, view, delete |
 | `stock_movement` | — | — | viewAny, view |

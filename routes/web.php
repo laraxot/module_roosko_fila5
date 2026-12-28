@@ -26,10 +26,14 @@ Route::get('/roosko/sw.js', static fn () => response()->file(
  * Si spegne con `roosko.public_entry.enabled` = false.
  */
 if (config('roosko.public_entry.enabled', true) === true) {
-    $home = static fn () => view('roosko::public.home', [
-        'plantUrl' => route('filament.roosko::admin.auth.login'),
-        'customerUrl' => route('filament.roosko::customer.auth.login'),
-    ]);
+    $home = static function (string $lang) {
+        app()->setLocale($lang);
+
+        return view('roosko::public.home', [
+            'plantUrl' => route('filament.roosko::admin.auth.login'),
+            'customerUrl' => route('filament.roosko::customer.auth.login'),
+        ]);
+    };
     $locales = 'it|en';
 
     Route::middleware('web')->group(static function () use ($home, $locales): void {

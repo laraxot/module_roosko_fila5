@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Modules\Roosko\Tests\TestCase;
 
 use function Pest\Laravel\get;
+use function Safe\file_get_contents;
 
 uses(TestCase::class);
 
@@ -27,6 +28,26 @@ test('le due scelte della home e i login dei pannelli usano lo stesso nome d\'ar
     get('/it')->assertOk()->assertSeeText($staff)->assertSeeText($customer);
     get(route('filament.roosko::admin.auth.login'))->assertOk()->assertSeeText($staff);
     get(route('filament.roosko::customer.auth.login'))->assertOk()->assertSeeText($customer)->assertDontSeeText($staff);
+});
+
+test('la home inglese e\' in inglese', function (): void {
+    get('/en')
+        ->assertOk()
+        ->assertSee('<html lang="en"', false)
+        ->assertSeeText(__('roosko::module.panels.customer', [], 'en'))
+        ->assertDontSeeText(__('roosko::module.panels.customer', [], 'it'));
+});
+
+test('le pagine di tema e moduli non usate rispondono 404, non 500', function (string $url): void {
+    get($url)->assertNotFound()->assertSee(__('roosko::errors.404.title'));
+})->with(['/it/articles', '/it/blog', '/it/categories', '/it/auth/password/reset', '/it/uno/due', '/de', '/de/auth/login']);
+
+test('i file pubblici di altri progetti non tornano nella document root', function (string $file): void {
+    expect(is_file(base_path('../public_html/'.$file)))->toBeFalse();
+})->with(['data/tickets.json', 'manifest.json', 'sw.js', 'offline.html']);
+
+test('robots.txt chiude il gestionale ai motori di ricerca', function (): void {
+    expect((string) file_get_contents(base_path('../public_html/robots.txt')))->toMatch('/^User-agent: \*\nDisallow: \/$/m');
 });
 
 test('login e registrazione del tema portano al pannello: nessuna registrazione libera', function (): void {

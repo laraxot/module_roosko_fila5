@@ -15,6 +15,8 @@ qmd: "audit roosko stato completamento gap roadmap area cliente cantieri tenancy
 
 Audit UI/UX di front office e back office (Filament 5, impeccable, taste-skill, ui-ux-pro-max): [ui-ux.md](ui-ux.md).
 
+Audit di sicurezza, permessi, accessibilità e dipendenze: [security-access-quality.md](security-access-quality.md).
+
 Indice: [final-report.md](final-report.md) (stato verificato, rischi, decisioni) · [findings.md](findings.md) (rilievi con evidenze) · [backlog.md](backlog.md) (gap P0–P3
 con criteri di accettazione) · [roadmap.md](roadmap.md) (fasi e percorso critico).
 

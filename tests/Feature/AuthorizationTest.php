@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
+use Modules\Labeling\Database\Seeders\LabelingPermissionSeeder;
+use Modules\Labeling\Models\LabelTemplate;
 use Modules\Roosko\Actions\ReceiveDeliveryAction;
 use Modules\Roosko\Database\Seeders\RooskoPermissionSeeder;
 use Modules\Roosko\Filament\Pages\OperatorScanPage;
@@ -23,6 +25,8 @@ use Modules\User\Models\Permission;
 use Modules\User\Models\Role;
 use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
+use Modules\Weighing\Database\Seeders\WeighingPermissionSeeder;
+use Modules\Weighing\Models\Scale;
 use PHPUnit\Framework\Assert;
 
 use function Pest\Laravel\actingAs;
@@ -113,6 +117,29 @@ test('il ruolo del pannello roosko::admin apre il pannello ma non concede abilit
     Assert::assertFalse(Gate::forUser($operator)->allows('accept', $delivery));
     Assert::assertFalse(Gate::forUser($operator)->allows('delete', $delivery));
     Assert::assertTrue(Gate::forUser($operator)->allows('store', $lot));
+});
+
+test('il ruolo del pannello delle bilance non aggiunge abilita\' alla matrice', function (): void {
+    // I seeder dei moduli danno al ruolo del pannello tutti i permessi del modulo: quello di Roosko, dopo, li toglie.
+    (new WeighingPermissionSeeder)->run();
+    (new LabelingPermissionSeeder)->run();
+    (new RooskoPermissionSeeder)->run();
+
+    $acceptance = userWithRole(RooskoPermissionSeeder::ACCEPTANCE);
+    $manager = userWithRole(RooskoPermissionSeeder::TECHNICAL_MANAGER);
+    foreach (['weighing::admin', 'labeling::admin'] as $panelRole) {
+        $acceptance->assignRole(Role::findOrCreate($panelRole));
+        $manager->assignRole(Role::findOrCreate($panelRole));
+    }
+    $scale = Scale::factory()->create();
+
+    Assert::assertTrue(Gate::forUser($acceptance)->allows('view', $scale));
+    foreach (['update', 'delete'] as $ability) {
+        Assert::assertFalse(Gate::forUser($acceptance)->allows($ability, $scale), $ability);
+        Assert::assertTrue(Gate::forUser($manager)->allows($ability, $scale), $ability);
+    }
+    Assert::assertFalse(Gate::forUser($acceptance)->allows('create', LabelTemplate::class));
+    Assert::assertTrue(Gate::forUser($manager)->allows('create', LabelTemplate::class));
 });
 
 test('abilita\' non dichiarate negate (eliminazione massiva, riordino, replica)', function (string $ability): void {

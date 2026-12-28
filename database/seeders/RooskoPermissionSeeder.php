@@ -20,7 +20,9 @@ use Spatie\Permission\PermissionRegistrar;
  *
  * I ruoli operativi danno le abilita', non l'accesso ai pannelli: per entrare in un pannello
  * serve il ruolo col nome del pannello (`roosko::admin`, `waste::admin`, ...; vedi
- * BaseUser::canAccessPanel). PANEL_ROLES elenca i pannelli che ogni ruolo operativo usa.
+ * BaseUser::canAccessPanel). PANEL_ROLES elenca i pannelli che ogni ruolo operativo usa. I seeder di Weighing
+ * e Labeling danno al ruolo del loro pannello tutti i permessi del modulo: qui si tolgono, altrimenti chi entra
+ * nel pannello delle bilance per pesare puo' anche crearle ed eliminarle. Questo seeder va eseguito dopo i loro.
  */
 class RooskoPermissionSeeder extends Seeder
 {
@@ -119,6 +121,9 @@ class RooskoPermissionSeeder extends Seeder
         'location' => ['update'],
         'rentri_transmission' => ['retry', 'sign'],
         'rentri_credential' => ['viewAny', 'view'],
+        'scale' => ['create', 'update', 'delete'],
+        'printer' => ['viewAny', 'view', 'create', 'update', 'delete'],
+        'label_template' => ['viewAny', 'view', 'create', 'update', 'delete'],
     ];
 
     public function run(): void
@@ -136,7 +141,7 @@ class RooskoPermissionSeeder extends Seeder
             Role::findOrCreate($roleName, self::GUARD)->syncPermissions($permissions);
 
             foreach (self::PANEL_ROLES[$roleName] as $panelRole) {
-                Role::findOrCreate($panelRole, self::GUARD);
+                Role::findOrCreate($panelRole, self::GUARD)->syncPermissions([]);
             }
         }
 
